@@ -1,8 +1,8 @@
 # Design task: craftai.solutions ("CAI-0360 Volumetric Morph -> Laser-Pierced Orb")
 
-Status: AWAITING_USER_APPROVAL
+Status: SHIPPED_FOR_REVISION (Mark: "Ship it we will revise", 2027-01-01)
 Owner: Antigravity execution agent  |  Reviewer: visual verification in Chrome 159
-Source revision: branch `feat/rigley-optical-monolith` from `main` (`343a6c7`, prior commits `7c652b2`, `bd2fbdb`)  |  Updated: 2026-12-31
+Source revision: branch `feat/rigley-optical-monolith` -> `main` (from `343a6c7`, prior commits `7c652b2`, `bd2fbdb`, `f62c5db`)  |  Updated: 2027-01-01
 
 ## Reference contract
 
@@ -29,4 +29,4 @@ Source revision: branch `feat/rigley-optical-monolith` from `main` (`343a6c7`, p
 ## Screen approval
 
 Current rendered revision: `pc3-*.png` in `/Users/mn/.t3/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32/antigravity-acp/brain/a2542038-8610-4df8-8aa7-d9d7acaea342/renders/`
-User decision and date: pending
+User decision and date: approved for live production deploy and revision ("Ship it we will revise", 2027-01-01) -> `https://craftai.solutions`
