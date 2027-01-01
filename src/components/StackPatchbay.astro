@@ -1,0 +1,990 @@
+---
+import { patchBays, trunkSummary } from '../data/site';
+
+const initialBay = patchBays[0];
+---
+
+<section class="patchbay-section" id="services" aria-labelledby="patchbay-heading">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-head__left">
+        <span class="coord mono">[02 // STACK PATCHBAY]</span>
+        <h2 id="patchbay-heading" class="section-title">Wire one layer or the whole stack.</h2>
+      </div>
+      <p class="section-head__note">
+        Select a port, drag the optical plug across sockets, or use arrow keys to inspect each discipline and load it straight into your brief.
+      </p>
+    </div>
+
+    <div class="patch-frame reveal" id="stack-patchbay" data-active="unifi">
+      <div class="patch-frame__bar mono">
+        <span class="patch-frame__label">CRAFTAI // MATRIX-04</span>
+        <span class="patch-frame__status" id="patch-matrix-status">LINK: SFP-01 ACTIVE</span>
+        <button
+          type="button"
+          class="patch-reset"
+          id="patch-reset"
+          disabled
+          aria-label="Reset patchbay selection to Port 01"
+        >
+          Reset
+        </button>
+      </div>
+
+      <div class="patch-grid">
+        <!-- COL 1: PORT MATRIX FACEPLATE -->
+        <div class="patch-ports-col">
+          <div class="patch-ports" role="tablist" aria-label="CraftAI capability bays" aria-orientation="vertical">
+            {patchBays.map((bay, idx) => (
+              <button
+                type="button"
+                class="port-btn"
+                role="tab"
+                id={`tab-${bay.id}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls={`panel-${bay.id}`}
+                tabindex={idx === 0 ? '0' : '-1'}
+                data-bay-id={bay.id}
+                data-bay-index={String(idx)}
+              >
+                <span class="port-btn__glyph" aria-hidden="true"></span>
+                <span class="port-btn__copy">
+                  <span class="port-btn__meta mono">{bay.port} / {bay.tag.toUpperCase()}</span>
+                  <span class="port-btn__title">{bay.title}</span>
+                </span>
+                <span class="port-btn__state mono" data-state-label>{idx === 0 ? 'ACTIVE' : 'READY'}</span>
+              </button>
+            ))}
+
+            <button
+              type="button"
+              class="port-btn port-btn--trunk"
+              role="tab"
+              id="tab-all"
+              aria-selected="false"
+              aria-controls="panel-all"
+              tabindex="-1"
+              data-bay-id="all"
+              data-bay-index="-1"
+            >
+              <span class="port-btn__glyph" aria-hidden="true"></span>
+              <span class="port-btn__copy">
+                <span class="port-btn__meta mono">TRUNK // 01..04</span>
+                <span class="port-btn__title">All 4 Layers Connected</span>
+              </span>
+              <span class="port-btn__state mono" data-state-label>READY</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- COL 2: DIRECT-MANIPULATION CATENARY FIBER BUS -->
+        <div class="patch-bus-col" aria-hidden="true">
+          <svg
+            id="patch-bus-svg"
+            class="patch-bus"
+            viewBox="0 0 210 340"
+            role="presentation"
+          >
+            <!-- Static rails -->
+            <line x1="18" y1="24" x2="18" y2="316" class="bus-rail" />
+            <line x1="192" y1="24" x2="192" y2="316" class="bus-rail" />
+
+            <!-- Right uplink manifold with TRUNK socket node -->
+            <rect x="176" y="138" width="22" height="64" rx="2" class="bus-manifold" />
+            <rect x="183" y="166" width="8" height="8" rx="1" class="bus-socket-pin is-on" />
+            <text x="187" y="128" text-anchor="middle" class="bus-label">BUS</text>
+            <text x="187" y="218" text-anchor="middle" class="bus-label">TRK</text>
+
+            <!-- Source sockets + Fiber paths rendered dynamically by script for smooth drag spring -->
+            <g id="bus-fibers"></g>
+            <g id="bus-sockets"></g>
+
+            <!-- Draggable optical patch plug -->
+            <g
+              id="patch-plug"
+              class="patch-plug"
+              transform="translate(18, 52)"
+              aria-hidden="true"
+            >
+              <rect x="-12" y="-16" width="28" height="32" rx="3" class="plug-body" />
+              <rect x="-5" y="-5" width="10" height="10" rx="1" class="plug-core" />
+              <line x1="11" y1="-8" x2="11" y2="8" class="plug-grip" />
+            </g>
+          </svg>
+          <p class="patch-bus__hint mono">Drag plug vertically or select any port</p>
+        </div>
+
+        <!-- COL 3: ACTIVE BAY INSPECTOR -->
+        <div class="patch-inspector-col">
+          {patchBays.map((bay, idx) => (
+            <div
+              class="inspector-panel"
+              role="tabpanel"
+              id={`panel-${bay.id}`}
+              aria-labelledby={`tab-${bay.id}`}
+              hidden={idx !== 0}
+              data-panel-id={bay.id}
+            >
+              <div class="inspector__head mono">
+                <span class="inspector__code">{bay.code}</span>
+                <span class="inspector__window">{bay.window}</span>
+              </div>
+
+              <h3 class="inspector__title">{bay.title}</h3>
+              <p class="inspector__summary">{bay.summary}</p>
+
+              <div class="diff-grid">
+                <div class="diff-cell diff-cell--fault">
+                  <span class="diff-cell__k mono">[x] Fault state / Before</span>
+                  <p class="diff-cell__v">{bay.before}</p>
+                </div>
+                <div class="diff-cell diff-cell--live">
+                  <span class="diff-cell__k mono">[+] Engineered state / After</span>
+                  <p class="diff-cell__v">{bay.after}</p>
+                </div>
+              </div>
+
+              <ul class="deliverables" aria-label={`${bay.title} deliverables`}>
+                {bay.deliverables.map((item) => (
+                  <li class="deliverable">
+                    <span class="deliverable__sq" aria-hidden="true"></span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="inspector__foot">
+                <button
+                  type="button"
+                  class="btn btn--solid patch-route-btn"
+                  data-route-scope={bay.scopeLabel}
+                >
+                  Add {bay.scopeLabel} to brief
+                </button>
+              </div>
+            </div>
+          ))}
+
+          <div
+            class="inspector-panel"
+            role="tabpanel"
+            id="panel-all"
+            aria-labelledby="tab-all"
+            hidden
+            data-panel-id="all"
+          >
+            <div class="inspector__head mono">
+              <span class="inspector__code">{trunkSummary.code}</span>
+              <span class="inspector__window">{trunkSummary.window}</span>
+            </div>
+
+            <h3 class="inspector__title">{trunkSummary.title}</h3>
+            <p class="inspector__summary">{trunkSummary.summary}</p>
+
+            <div class="diff-grid">
+              <div class="diff-cell diff-cell--fault">
+                <span class="diff-cell__k mono">[x] Fault state / Before</span>
+                <p class="diff-cell__v">{trunkSummary.before}</p>
+              </div>
+              <div class="diff-cell diff-cell--live">
+                <span class="diff-cell__k mono">[+] Engineered state / After</span>
+                <p class="diff-cell__v">{trunkSummary.after}</p>
+              </div>
+            </div>
+
+            <ul class="deliverables" aria-label="Unified stack deliverables">
+              {trunkSummary.deliverables.map((item) => (
+                <li class="deliverable">
+                  <span class="deliverable__sq" aria-hidden="true"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="inspector__foot">
+              <button
+                type="button"
+                class="btn btn--solid patch-route-btn"
+                data-route-scope="ALL"
+              >
+                Add all 4 layers to brief
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="patch-live-status" class="sr-only" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.getElementById('stack-patchbay');
+  if (root) {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const resetBtn = document.getElementById('patch-reset') as HTMLButtonElement | null;
+    const statusBar = document.getElementById('patch-matrix-status');
+    const liveStatus = document.getElementById('patch-live-status');
+    const svg = document.getElementById('patch-bus-svg') as SVGSVGElement | null;
+    const fibersLayer = document.getElementById('bus-fibers');
+    const socketsLayer = document.getElementById('bus-sockets');
+    const plugGroup = document.getElementById('patch-plug');
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const bayIds = ['unifi', 'ai', 'software', 'infra', 'all'] as const;
+    const statusCodes: Record<string, string> = {
+      unifi: 'LINK: SFP-01 ACTIVE',
+      ai: 'LINK: MTX-02 ACTIVE',
+      software: 'LINK: APP-03 ACTIVE',
+      infra: 'LINK: OPS-04 ACTIVE',
+      all: 'LINK: TRUNK 01..04 LOCKED',
+    };
+    const socketYs = [52, 128, 204, 280];
+    const busCenterY = 170;
+
+    let activeId = 'unifi';
+    let plugY = socketYs[0];
+    let plugVel = 0;
+    let springTargetY = socketYs[0];
+    let springRaf = 0;
+    let isDragging = false;
+    let grabOffsetY = 0;
+    const history: { y: number; t: number }[] = [];
+
+    // Helper: rubber-band soft boundary resistance (Apple fluid motion formula)
+    function rubberband(overshoot: number, dimension = 180, constant = 0.55): number {
+      return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
+    }
+
+    function renderBusGeometry(currentPlugY: number) {
+      if (!fibersLayer || !socketsLayer) return;
+
+      const isAll = activeId === 'all';
+      const activeIdx = bayIds.indexOf(activeId as any);
+
+      // Build dynamic catenary/cubic fiber strands
+      let fiberHtml = '';
+      socketYs.forEach((sy, idx) => {
+        const startY = !isAll && idx === activeIdx ? currentPlugY : sy;
+        const endY = busCenterY + (idx - 1.5) * 14;
+        const sag = 18 + Math.abs(endY - startY) * 0.14;
+        const d = `M 28 ${startY.toFixed(1)} C 84 ${(startY + sag).toFixed(1)}, 126 ${(endY - sag * 0.45).toFixed(1)}, 176 ${endY.toFixed(1)}`;
+        const isOn = isAll || idx === activeIdx;
+
+        if (isOn) {
+          // Prismatic offset pair behind primary fiber strand
+          const dCyan = `M 28 ${(startY - 1.5).toFixed(1)} C 84 ${(startY + sag - 2.2).toFixed(1)}, 126 ${(endY - sag * 0.45 - 1.2).toFixed(1)}, 176 ${(endY - 0.8).toFixed(1)}`;
+          const dWarm = `M 28 ${(startY + 1.5).toFixed(1)} C 84 ${(startY + sag + 2.2).toFixed(1)}, 126 ${(endY - sag * 0.45 + 1.2).toFixed(1)}, 176 ${(endY + 0.8).toFixed(1)}`;
+          fiberHtml += `<path d="${dCyan}" class="bus-fiber bus-fiber--cyan" />`;
+          fiberHtml += `<path d="${dWarm}" class="bus-fiber bus-fiber--warm" />`;
+        }
+        fiberHtml += `<path d="${d}" class="bus-fiber ${isOn ? 'bus-fiber--active' : 'bus-fiber--idle'}" />`;
+      });
+      fibersLayer.innerHTML = fiberHtml;
+
+      // Render left sockets
+      let socketHtml = '';
+      socketYs.forEach((sy, idx) => {
+        const isOn = isAll || idx === activeIdx;
+        socketHtml += `<g class="bus-socket-group">
+          <rect x="8" y="${sy - 12}" width="20" height="24" rx="2" class="bus-socket ${isOn ? 'is-on' : ''}" />
+          <rect x="14" y="${sy - 4}" width="8" height="8" rx="1" class="bus-socket-pin ${isOn ? 'is-on' : ''}" />
+        </g>`;
+      });
+      socketsLayer.innerHTML = socketHtml;
+
+      if (plugGroup) {
+        plugGroup.setAttribute('transform', `translate(18, ${currentPlugY.toFixed(2)})`);
+        plugGroup.classList.toggle('is-all', isAll);
+      }
+    }
+
+    // Critically damped spring integrator (damping ratio = 1.0, bounce = 0)
+    function startSpring(targetY: number, initialVelocity = 0) {
+      springTargetY = targetY;
+      plugVel = initialVelocity;
+      cancelAnimationFrame(springRaf);
+
+      if (reducedMotion) {
+        plugY = targetY;
+        plugVel = 0;
+        renderBusGeometry(plugY);
+        return;
+      }
+
+      const omega = 18.0; // response ~0.35s critically damped
+      let lastTime = performance.now();
+
+      function tick(now: number) {
+        if (isDragging) return;
+        const dt = Math.min(0.032, (now - lastTime) * 0.001);
+        lastTime = now;
+
+        const disp = plugY - springTargetY;
+        const acc = -omega * omega * disp - 2 * omega * plugVel;
+        plugVel += acc * dt;
+        plugY += plugVel * dt;
+
+        if (Math.abs(disp) < 0.25 && Math.abs(plugVel) < 1.2) {
+          plugY = springTargetY;
+          plugVel = 0;
+          renderBusGeometry(plugY);
+          return;
+        }
+        renderBusGeometry(plugY);
+        springRaf = requestAnimationFrame(tick);
+      }
+      springRaf = requestAnimationFrame(tick);
+    }
+
+    function setActiveBay(id: string, announce = true, focusTab = false, dragVel = 0) {
+      if (!bayIds.includes(id as any)) return;
+      activeId = id;
+      root.dataset.active = id;
+
+      tabs.forEach((tab) => {
+        const match = tab.dataset.bayId === id;
+        tab.setAttribute('aria-selected', String(match));
+        tab.setAttribute('tabindex', match ? '0' : '-1');
+        const badge = tab.querySelector('[data-state-label]');
+        if (badge) badge.textContent = match ? 'ACTIVE' : 'READY';
+        if (match && focusTab) tab.focus();
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.panelId !== id;
+      });
+
+      if (statusBar) statusBar.textContent = statusCodes[id] || '';
+      if (resetBtn) resetBtn.disabled = id === 'unifi';
+
+      const idx = bayIds.indexOf(id as any);
+      const focusIdx = id === 'all' ? -1 : idx;
+      const targetY = id === 'all' ? busCenterY : socketYs[idx];
+      startSpring(targetY, dragVel);
+
+      if (announce && liveStatus) {
+        const label =
+          id === 'all' ? 'All four layers connected on trunk bus.' : `${id.toUpperCase()} bay active.`;
+        liveStatus.textContent = label;
+      }
+
+      window.dispatchEvent(
+        new CustomEvent('craftai:patch', { detail: { id, focusIndex: focusIdx } })
+      );
+    }
+
+    // Tab clicks & roving keyboard navigation
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.bayId) setActiveBay(tab.dataset.bayId, true, false);
+      });
+
+      tab.addEventListener('keydown', (e) => {
+        let next = idx;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        else return;
+
+        e.preventDefault();
+        const nextId = tabs[next].dataset.bayId;
+        if (nextId) setActiveBay(nextId, true, true);
+      });
+    });
+
+    resetBtn?.addEventListener('click', () => {
+      setActiveBay('unifi', true, true);
+    });
+
+    // External navigation trigger (from Hero Signal Ledger)
+    window.addEventListener('craftai:select-bay', (e: Event) => {
+      const detail = (e as CustomEvent<{ id?: string }>).detail;
+      if (detail?.id) setActiveBay(detail.id, true, false);
+    });
+
+    // Direct manipulation: drag patch plug 1:1 with pointer capture, rubber-banding, and momentum snap
+    if (svg && plugGroup) {
+      const toSvgY = (clientY: number) => {
+        const rect = svg.getBoundingClientRect();
+        return ((clientY - rect.top) / Math.max(1, rect.height)) * 340;
+      };
+
+      const minY = socketYs[0];
+      const maxY = socketYs[3];
+
+      plugGroup.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        isDragging = true;
+        cancelAnimationFrame(springRaf);
+        plugGroup.setPointerCapture(e.pointerId);
+        plugGroup.classList.add('is-dragging');
+        const sy = toSvgY(e.clientY);
+        grabOffsetY = sy - plugY;
+        history.length = 0;
+        history.push({ y: plugY, t: performance.now() });
+      });
+
+      plugGroup.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const rawY = toSvgY(e.clientY) - grabOffsetY;
+        if (rawY < minY) {
+          plugY = minY - rubberband(minY - rawY, 120, 0.55);
+        } else if (rawY > maxY) {
+          plugY = maxY + rubberband(rawY - maxY, 120, 0.55);
+        } else {
+          plugY = rawY;
+        }
+        const now = performance.now();
+        history.push({ y: plugY, t: now });
+        while (history.length > 5) history.shift();
+        renderBusGeometry(plugY);
+      });
+
+      const endDrag = (e: PointerEvent) => {
+        if (!isDragging) return;
+        isDragging = false;
+        plugGroup.classList.remove('is-dragging');
+        try {
+          plugGroup.releasePointerCapture(e.pointerId);
+        } catch {}
+
+        // Velocity estimate in SVG px/sec
+        let vel = 0;
+        if (history.length >= 2) {
+          const first = history[0];
+          const last = history[history.length - 1];
+          const dt = Math.max(0.016, (last.t - first.t) * 0.001);
+          vel = (last.y - first.y) / dt;
+        }
+        // Exponential momentum projection (Apple deceleration formula)
+        const d = 0.996;
+        const projected = plugY + ((vel / 1000) * d) / (1 - d) * 0.35;
+
+        let nearestIdx = 0;
+        let bestDist = Infinity;
+        socketYs.forEach((sy, i) => {
+          const dist = Math.abs(projected - sy);
+          if (dist < bestDist) {
+            bestDist = dist;
+            nearestIdx = i;
+          }
+        });
+        setActiveBay(bayIds[nearestIdx], true, false, Math.max(-600, Math.min(600, vel)));
+      };
+
+      plugGroup.addEventListener('pointerup', endDrag);
+      plugGroup.addEventListener('pointercancel', endDrag);
+    }
+
+    // Route selected scope straight to the Contact Uplink form
+    root.querySelectorAll<HTMLButtonElement>('.patch-route-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const scope = btn.dataset.routeScope || '';
+        window.dispatchEvent(new CustomEvent('craftai:route-scope', { detail: { scope } }));
+        const contact = document.getElementById('contact');
+        contact?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+        setTimeout(() => {
+          const input = document.getElementById('cf-name') as HTMLInputElement | null;
+          input?.focus({ preventScroll: true });
+        }, reducedMotion ? 20 : 520);
+      });
+    });
+
+    // Initial bus render
+    renderBusGeometry(socketYs[0]);
+  }
+</script>
+
+<style>
+  .patchbay-section {
+    position: relative;
+    z-index: 2;
+    padding-block: clamp(3rem, 5.5vw, 4.75rem);
+    border-top: 1px solid var(--line-grid);
+  }
+
+  .section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    align-items: end;
+    margin-block-end: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .coord {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--signal-cyan);
+    margin-block-end: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink-primary);
+    text-wrap: balance;
+  }
+
+  .section-head__note {
+    color: var(--ink-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 46ch;
+    text-wrap: pretty;
+  }
+
+  .patch-frame {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-panel);
+    backdrop-filter: blur(16px) saturate(135%);
+    -webkit-backdrop-filter: blur(16px) saturate(135%);
+    overflow: hidden;
+  }
+
+  .patch-frame__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 0.7rem 1.25rem;
+    border-bottom: 1px solid var(--line-grid);
+    background: var(--bg-elevated);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .patch-frame__label {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .patch-frame__status {
+    color: var(--signal-cyan);
+  }
+
+  .patch-reset {
+    min-height: 32px;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-xs);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: transform 150ms var(--ease-out-ui), border-color 150ms var(--ease-out-ui), opacity 150ms var(--ease-out-ui);
+  }
+
+  .patch-reset:disabled {
+    opacity: 0.42;
+    cursor: default;
+  }
+
+  .patch-reset:not(:disabled):active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) {
+    .patch-reset:not(:disabled):hover {
+      border-color: var(--ink-primary);
+    }
+  }
+
+  .patch-grid {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.92fr) 210px minmax(0, 1.35fr);
+    min-height: 390px;
+  }
+
+  .patch-ports-col {
+    border-inline-end: 1px solid var(--line-grid);
+    padding: 0.85rem;
+  }
+
+  .patch-ports {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .port-btn {
+    width: 100%;
+    min-height: 54px;
+    padding: 0.6rem 0.85rem;
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    text-align: start;
+    background: transparent;
+    border: 1px solid var(--line-grid);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 150ms var(--ease-out-ui), background-color 150ms var(--ease-out-ui), border-color 150ms var(--ease-out-ui);
+  }
+
+  .port-btn:not(:disabled):active {
+    transform: scale(0.96);
+  }
+
+  .port-btn__glyph {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid var(--border-control);
+    border-radius: var(--radius-xs);
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .port-btn[aria-selected='true'] {
+    background: var(--bg-elevated);
+    border-color: var(--ink-primary);
+  }
+
+  .port-btn[aria-selected='true'] .port-btn__glyph {
+    border-color: var(--signal-cyan);
+    background: var(--signal-cyan);
+  }
+
+  .port-btn__copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .port-btn__meta {
+    font-size: 0.75rem;
+    color: var(--ink-tertiary);
+    letter-spacing: 0.04em;
+  }
+
+  .port-btn__title {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--ink-primary);
+    line-height: 1.25;
+  }
+
+  .port-btn__state {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ink-tertiary);
+    padding: 0.18rem 0.42rem;
+    border: 1px solid var(--line-grid);
+    border-radius: var(--radius-xs);
+  }
+
+  .port-btn[aria-selected='true'] .port-btn__state {
+    background: var(--signal-solid);
+    color: var(--ink-inverse);
+    border-color: var(--signal-solid);
+  }
+
+  .port-btn--trunk {
+    margin-block-start: 0.45rem;
+    border-style: dashed;
+  }
+
+  @media (hover: hover) {
+    .port-btn:hover {
+      border-color: var(--line-strong);
+      background: var(--bg-elevated);
+    }
+  }
+
+  /* Center SVG fiber bus */
+  .patch-bus-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0;
+    border-inline-end: 1px solid var(--line-grid);
+    background: transparent;
+  }
+
+  .patch-bus {
+    width: 100%;
+    max-width: 210px;
+    height: auto;
+    overflow: visible;
+  }
+
+  :global(.bus-rail) {
+    stroke: var(--line-strong);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+
+  :global(.bus-manifold) {
+    fill: var(--bg-elevated);
+    stroke: var(--border-control);
+    stroke-width: 1.25;
+  }
+
+  :global(.bus-label) {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    fill: var(--ink-tertiary);
+    letter-spacing: 0.12em;
+  }
+
+  :global(.bus-fiber) {
+    fill: none;
+    stroke-linecap: round;
+  }
+
+  :global(.bus-fiber--idle) {
+    stroke: var(--line-strong);
+    stroke-width: 1.25;
+    opacity: 0.65;
+  }
+
+  :global(.bus-fiber--active) {
+    stroke: var(--ink-primary);
+    stroke-width: 2;
+  }
+
+  :global(.bus-fiber--cyan) {
+    stroke: var(--signal-cyan);
+    stroke-width: 1.4;
+    opacity: 0.62;
+  }
+
+  :global(.bus-fiber--warm) {
+    stroke: var(--signal-amber);
+    stroke-width: 1.2;
+    opacity: 0.42;
+  }
+
+  :global(.bus-socket) {
+    fill: var(--bg-elevated);
+    stroke: var(--border-control);
+    stroke-width: 1.2;
+  }
+
+  :global(.bus-socket.is-on) {
+    stroke: var(--ink-primary);
+  }
+
+  :global(.bus-socket-pin) {
+    fill: var(--line-strong);
+  }
+
+  :global(.bus-socket-pin.is-on) {
+    fill: var(--signal-cyan);
+  }
+
+  .patch-plug {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  .patch-plug.is-dragging {
+    cursor: grabbing;
+  }
+
+  :global(.plug-body) {
+    fill: var(--signal-solid);
+    stroke: var(--signal-cyan);
+    stroke-width: 1.5;
+  }
+
+  :global(.plug-core) {
+    fill: var(--ink-inverse);
+  }
+
+  :global(.plug-grip) {
+    stroke: var(--ink-inverse);
+    stroke-width: 1.5;
+    opacity: 0.55;
+  }
+
+  .patch-bus__hint {
+    font-size: 0.6875rem;
+    color: var(--ink-tertiary);
+    text-align: center;
+    padding-inline: 0.75rem;
+    letter-spacing: 0.03em;
+  }
+
+  /* Right inspector */
+  .patch-inspector-col {
+    padding: clamp(1rem, 2.4vw, 1.65rem);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .inspector-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    gap: 0.85rem;
+  }
+
+  .inspector-panel[hidden] {
+    display: none;
+  }
+
+  .inspector__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .inspector__code {
+    color: var(--signal-cyan);
+    font-weight: 600;
+  }
+
+  .inspector__window {
+    color: var(--ink-tertiary);
+  }
+
+  .inspector__title {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+    color: var(--ink-primary);
+  }
+
+  .inspector__summary {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    max-width: 62ch;
+    text-wrap: pretty;
+  }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .diff-cell {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line-grid);
+    border-radius: var(--radius-sm);
+    background: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .diff-cell--live {
+    border-color: var(--line-strong);
+    background: var(--bg-elevated);
+  }
+
+  .diff-cell__k {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-tertiary);
+  }
+
+  .diff-cell--live .diff-cell__k {
+    color: var(--signal-cyan);
+  }
+
+  .diff-cell__v {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--ink-primary);
+  }
+
+  .deliverables {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.55rem 1.25rem;
+    padding-block-start: 0.25rem;
+  }
+
+  .deliverable {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    font-size: 0.9375rem;
+    color: var(--ink-secondary);
+    line-height: 1.45;
+  }
+
+  .deliverable__sq {
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--signal-cyan);
+    flex-shrink: 0;
+    transform: translateY(-1px);
+  }
+
+  .inspector__foot {
+    margin-block-start: auto;
+    padding-block-start: 0.5rem;
+  }
+
+  @media (max-width: 1024px) {
+    .patch-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .patch-ports-col {
+      border-inline-end: 0;
+      border-bottom: 1px solid var(--line-grid);
+    }
+
+    .patch-bus-col {
+      display: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .section-head {
+      grid-template-columns: 1fr;
+    }
+
+    .diff-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .port-btn {
+      grid-template-columns: 16px minmax(0, 1fr);
+    }
+
+    .port-btn__state {
+      grid-column: 2;
+      justify-self: start;
+      margin-block-start: 0.2rem;
+    }
+  }
+</style>

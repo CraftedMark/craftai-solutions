@@ -1,11 +1,11 @@
 {
   "name": "CraftAI Solutions",
   "short_name": "CraftAI",
-  "description": "UniFi integrations, AI automation, development & IT infrastructure",
+  "description": "UniFi network architecture, AI workflow automation, custom software, and IT infrastructure management.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0f1a",
-  "theme_color": "#0a0f1a",
+  "background_color": "#06080d",
+  "theme_color": "#06080d",
   "orientation": "portrait-primary",
   "icons": [
     {

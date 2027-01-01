@@ -6,7 +6,7 @@ interface Props {
 
 const {
   title,
-  description = 'CraftAI Solutions — UniFi networks, AI workflow automation, and custom software for businesses that want to move faster.',
+  description = 'CraftAI Solutions builds UniFi network architectures, AI workflow automations, custom software, and managed infrastructure from Los Angeles.',
 } = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
@@ -26,66 +26,78 @@ const jsonLd = {
     addressCountry: 'US',
   },
   knowsAbout: [
-    'UniFi network design and deployment',
+    'UniFi network architecture and deployment',
     'AI workflow automation',
-    'Software development',
+    'Custom software and native app development',
     'IT infrastructure management',
   ],
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content={description} />
   <link rel="canonical" href={canonicalUrl} />
 
   <!-- Open Graph / Twitter -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="CraftAI Solutions" />
-  <meta property="og:title" content={`${title} — CraftAI Solutions`} />
+  <meta property="og:title" content={`${title} | CraftAI Solutions`} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:image" content={ogImage} />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content={`${title} — CraftAI Solutions`} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={`${title} | CraftAI Solutions`} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <link rel="manifest" href="/manifest.json" />
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8fafc" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0f1a" />
+  <meta name="theme-color" id="meta-theme-color" content="#06080d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CraftAI" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
 
-  <title>{title} — CraftAI Solutions</title>
+  <title>{title} | CraftAI Solutions</title>
 
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <script is:inline>
-    (function() {
-      const stored = localStorage.getItem('theme');
-      if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        document.documentElement.classList.add('dark');
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem('craftai-theme');
+      } catch (e) {}
+      var root = document.documentElement;
+      if (stored === 'light') {
+        root.classList.remove('dark');
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', '#f3f5f9');
+      } else {
+        root.classList.add('dark');
       }
-      // anime.js owns the entrance choreography. Flag it before first paint so
-      // .reveal elements start hidden ONLY when JS can actually animate them
-      // back in — no JS, or a failed bundle, leaves everything visible.
+
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.documentElement.classList.add('anime');
-        // If the page module never runs, nothing would ever un-hide .reveal.
-        // Drop the guard so content appears; the module clears this on start.
-        window.__animeFailsafe = setTimeout(function() {
-          document.documentElement.classList.remove('anime');
+        root.classList.add('anime');
+        root.classList.add('booting');
+        window.__animeFailsafe = setTimeout(function () {
+          root.classList.remove('anime');
         }, 4000);
+        if (location.search.indexOf('boot=hold') === -1) {
+          window.__bootFailsafe = setTimeout(function () {
+            root.classList.remove('booting');
+          }, 3500);
+        }
       }
     })();
   </script>
@@ -94,172 +106,351 @@ const jsonLd = {
   <a href="#main" class="skip-link">Skip to content</a>
   <slot />
   <script is:inline>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/sw.js');
+    if (
+      'serviceWorker' in navigator &&
+      location.hostname !== 'localhost' &&
+      location.hostname !== '127.0.0.1'
+    ) {
+      navigator.serviceWorker.register('/sw.js').catch(function () {});
     }
   </script>
 </body>
 </html>
 
 <style is:global>
-  /* ─── RESET ─── */
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    /* Palette — tinted neutrals toward slate-blue */
-    --slate-950: #0a0f1a;
-    --slate-900: #0f172a;
-    --slate-800: #1e293b;
-    --slate-700: #334155;
-    --slate-600: #475569;
-    --slate-500: #64748b;
-    --slate-400: #94a3b8;
-    --slate-300: #cbd5e1;
-    --slate-200: #e2e8f0;
-    --slate-100: #f1f5f9;
-    --slate-50: #f8fafc;
-
-    --blue-600: #2563eb;
-    --blue-500: #3b82f6;
-    --blue-400: #60a5fa;
-    --amber-500: #f59e0b;
-    --amber-400: #fbbf24;
-    --amber-300: #fcd34d;
-
-    /* Semantic tokens — light mode */
-    --bg-primary: var(--slate-50);
-    --bg-secondary: #ffffff;
-    --bg-elevated: var(--slate-100);
-    --bg-inverse: var(--slate-900);
-    --text-primary: var(--slate-900);
-    --text-secondary: var(--slate-600);
-    --text-tertiary: var(--slate-400);
-    --text-inverse: var(--slate-50);
-    --accent: var(--blue-600);
-    --accent-hover: var(--blue-500);
-    --accent-warm: #b45309;
-    --border: var(--slate-200);
-    --border-subtle: var(--slate-100);
-
-    /* Theme-aware surfaces & hairlines (over the WebGL background) */
-    --line: rgba(15, 23, 42, 0.08);
-    --line-strong: rgba(15, 23, 42, 0.16);
-    --card-bg: rgba(255, 255, 255, 0.72);
-    --input-bg: rgba(255, 255, 255, 0.6);
-    --ghost-border: rgba(15, 23, 42, 0.18);
-    --ghost-hover-bg: rgba(15, 23, 42, 0.05);
-
-    /* Typography */
-    --font-display: 'Space Grotesk', system-ui, sans-serif;
-    --font-body: 'DM Sans', system-ui, sans-serif;
-
-    /* Spacing scale */
-    --space-xs: 0.25rem;
-    --space-sm: 0.5rem;
-    --space-md: 1rem;
-    --space-lg: 1.5rem;
-    --space-xl: 2.5rem;
-    --space-2xl: 4rem;
-    --space-3xl: 6rem;
-    --space-4xl: 10rem;
-
-    /* Transitions */
-    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-    --duration-normal: 600ms;
-    --duration-slow: 1000ms;
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
   }
 
-  /* ─── DARK MODE ─── */
-  .dark {
-    --bg-primary: var(--slate-950);
-    --bg-secondary: var(--slate-900);
-    --bg-elevated: var(--slate-800);
-    --bg-inverse: var(--slate-50);
-    --text-primary: var(--slate-100);
-    --text-secondary: var(--slate-400);
-    --text-tertiary: var(--slate-500);
-    --text-inverse: var(--slate-900);
-    --accent: var(--blue-400);
-    --accent-hover: var(--blue-500);
-    --accent-warm: var(--amber-400);
-    --border: var(--slate-800);
-    --border-subtle: var(--slate-800);
+  :root {
+    /* Optical Lab Light tokens (tinted neutrals) */
+    --bg-canvas: #f3f5f9;
+    --bg-surface: #fafbfd;
+    --bg-elevated: #e8ecf3;
+    --bg-chrome: rgba(243, 245, 249, 0.86);
+    --bg-input: #e9edf4;
+    --bg-panel: rgba(250, 251, 253, 0.93);
+    --bg-panel-solid: #fafbfd;
+    --ink-primary: #0b0f17;
+    --ink-secondary: #384457;
+    --ink-tertiary: #526075;
+    --ink-inverse: #fafbfd;
+    --signal-solid: #0b0f17;
+    --signal-cyan: #0e7490;
+    --signal-blue: #1d4ed8;
+    --signal-amber: #b45309;
+    --signal-ok: #15803d;
+    --signal-ok-bg: rgba(21, 128, 61, 0.08);
+    --signal-ok-border: rgba(21, 128, 61, 0.28);
+    --signal-err: #b91c1c;
+    --signal-err-bg: rgba(185, 28, 28, 0.08);
+    --signal-err-border: rgba(185, 28, 28, 0.30);
+    --line-grid: rgba(11, 15, 23, 0.09);
+    --line-strong: rgba(11, 15, 23, 0.22);
+    --border-control: #738299;
+    --focus-ring: #1d4ed8;
+    --scrim-left: rgba(243, 245, 249, 0.82);
+    --grid-dot: rgba(11, 15, 23, 0.06);
 
-    --line: rgba(255, 255, 255, 0.08);
-    --line-strong: rgba(255, 255, 255, 0.16);
-    --card-bg: rgba(10, 15, 26, 0.55);
-    --input-bg: rgba(255, 255, 255, 0.04);
-    --ghost-border: rgba(255, 255, 255, 0.15);
-    --ghost-hover-bg: rgba(255, 255, 255, 0.05);
+    /* Typography */
+    --font-display: 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-body: 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Precision spacing & radii */
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --header-height: 4rem;
+
+    /* Motion */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-ui: cubic-bezier(0.2, 0, 0, 1);
+    color-scheme: light;
+  }
+
+  /* Obsidian Dark tokens (default theme) */
+  html.dark {
+    --bg-canvas: #06080d;
+    --bg-surface: #0c1018;
+    --bg-elevated: #121824;
+    --bg-chrome: rgba(8, 11, 17, 0.82);
+    --bg-input: #090d14;
+    --bg-panel: rgba(10, 14, 22, 0.90);
+    --bg-panel-solid: #0c1018;
+    --ink-primary: #eef2f8;
+    --ink-secondary: #a3b1c6;
+    --ink-tertiary: #7d8ca3;
+    --ink-inverse: #06080d;
+    --signal-solid: #eef2f8;
+    --signal-cyan: #67e8f9;
+    --signal-blue: #60a5fa;
+    --signal-amber: #fbbf24;
+    --signal-ok: #4ade80;
+    --signal-ok-bg: rgba(74, 222, 128, 0.08);
+    --signal-ok-border: rgba(74, 222, 128, 0.28);
+    --signal-err: #f87171;
+    --signal-err-bg: rgba(248, 113, 113, 0.09);
+    --signal-err-border: rgba(248, 113, 113, 0.32);
+    --line-grid: rgba(238, 242, 248, 0.09);
+    --line-strong: rgba(238, 242, 248, 0.22);
+    --border-control: #3a4659;
+    --focus-ring: #67e8f9;
+    --scrim-left: rgba(6, 8, 13, 0.78);
+    --grid-dot: rgba(238, 242, 248, 0.04);
+    color-scheme: dark;
+  }
+
+  /* Increased contrast overrides kept separate per appearance */
+  @media (prefers-contrast: more) {
+    html:not(.dark) {
+      --ink-secondary: #1e293b;
+      --ink-tertiary: #334155;
+      --line-grid: rgba(11, 15, 23, 0.28);
+      --line-strong: rgba(11, 15, 23, 0.48);
+      --border-control: #334155;
+      --bg-chrome: #fafbfd;
+      --bg-panel: #fafbfd;
+    }
+
+    html.dark {
+      --ink-secondary: #dce4f0;
+      --ink-tertiary: #b8c5d9;
+      --line-grid: rgba(238, 242, 248, 0.28);
+      --line-strong: rgba(238, 242, 248, 0.48);
+      --border-control: #8596b0;
+      --bg-chrome: #0c1018;
+      --bg-panel: #0c1018;
+    }
+  }
+
+  /* Reduced transparency fallback */
+  @media (prefers-reduced-transparency: reduce) {
+    :root,
+    html.dark {
+      --bg-chrome: var(--bg-surface);
+      --bg-panel: var(--bg-panel-solid);
+    }
+
+    .topbar,
+    .mobile-drawer,
+    .patch-frame,
+    .operator-plate,
+    .extrusion__hud {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+  }
+
+  /* Prevent color transition smear during instant theme toggle */
+  html.theme-switching *,
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition: none !important;
   }
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-block-start: 5.5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background: var(--bg-canvas);
   }
 
   body {
     font-family: var(--font-body);
-    background: var(--bg-primary);
-    color: var(--text-primary);
+    background: var(--bg-canvas);
+    color: var(--ink-primary);
     line-height: 1.6;
     overflow-x: hidden;
-    transition: background 0.3s ease, color 0.3s ease;
+    min-height: 100vh;
+    background-image:
+      linear-gradient(to right, var(--grid-dot) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-dot) 1px, transparent 1px);
+    background-size: 72px 72px;
+    background-position: top center;
   }
 
-  img { max-width: 100%; display: block; }
-  a { color: inherit; text-decoration: none; }
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button, input, textarea {
+    font: inherit;
+    color: inherit;
+  }
 
   ::selection {
-    background: var(--accent);
-    color: #fff;
+    background: var(--signal-solid);
+    color: var(--ink-inverse);
   }
 
-  /* Visible keyboard focus everywhere */
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: var(--radius-xs);
   }
 
-  /* ─── SKIP LINK ─── */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .skip-link {
     position: fixed;
     top: -100%;
-    left: var(--space-md);
-    z-index: 200;
-    padding: var(--space-sm) var(--space-md);
-    background: var(--accent);
-    color: #fff;
-    font-family: var(--font-display);
-    font-size: 0.875rem;
+    inset-inline-start: 1rem;
+    z-index: 300;
+    padding: 0.65rem 1rem;
+    background: var(--signal-solid);
+    color: var(--ink-inverse);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     font-weight: 600;
-    border-radius: 8px;
-    transition: top 0.2s ease;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: var(--radius-sm);
+    transition: top 160ms var(--ease-out-ui);
   }
-  .skip-link:focus-visible { top: var(--space-md); }
 
-  /* ─── UTILITIES ─── */
+  .skip-link:focus-visible {
+    top: 1rem;
+  }
+
   .container {
     width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
   }
 
-  .container--wide {
-    max-width: 1400px;
+  .mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 
-  /* ─── REVEAL ANIMATIONS ─── */
-  /* anime.js drives opacity/transform on these — no CSS transition, or the two
-     would fight over the same properties. The .anime guard (set pre-paint in
-     <head>) means no-JS and reduced-motion users get fully visible content. */
-  html.anime .reveal { opacity: 0; }
-  html.anime .reveal.visible { opacity: 1; }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Boot loader fallback visibility guard */
+  html:not(.booting) .bootloader:not(.is-replaying) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  /* Entrance reveal guard: only hidden when JS confirmed pre-paint */
+  html.anime .reveal {
+    opacity: 0;
+  }
+
+  html.anime .reveal.visible {
+    opacity: 1;
+  }
+
+  /* Masked character split spans created at runtime */
+  .chm {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-block-end: 0.08em;
+    margin-block-end: -0.08em;
+    padding-inline: 0.03em;
+    margin-inline: -0.03em;
+  }
+
+  .chr {
+    display: inline-block;
+    transform: translateY(112%);
+  }
+
+  /* Shared button primitives */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.7rem 1.35rem;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    border: 1px solid transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 150ms var(--ease-out-ui), background-color 150ms var(--ease-out-ui), border-color 150ms var(--ease-out-ui), color 150ms var(--ease-out-ui), opacity 150ms var(--ease-out-ui);
+  }
+
+  .btn:not(:disabled):active {
+    transform: scale(0.96);
+  }
+
+  .btn--solid {
+    background: var(--signal-solid);
+    color: var(--ink-inverse);
+    border-color: var(--signal-solid);
+  }
+
+  .btn--ghost {
+    background: var(--bg-panel);
+    color: var(--ink-primary);
+    border-color: var(--border-control);
+  }
+
+  .btn--sm {
+    min-height: 36px;
+    padding: 0.45rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  @media (hover: hover) {
+    .btn--solid:not(:disabled):hover {
+      opacity: 0.9;
+    }
+
+    .btn--ghost:not(:disabled):hover {
+      border-color: var(--ink-primary);
+      background: var(--bg-elevated);
+    }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
+    html {
+      scroll-behavior: auto;
+    }
+
+    .chr {
+      transform: none;
+    }
+
+    .btn {
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+    }
+
+    .btn:not(:disabled):active {
+      transform: none;
+    }
   }
 </style>

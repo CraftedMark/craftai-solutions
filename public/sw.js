@@ -1,4 +1,4 @@
-const CACHE_NAME = 'craftai-v2';
+const CACHE_NAME = 'craftai-v3';
 const ASSETS = [
   '/favicon.svg',
   '/manifest.json',
