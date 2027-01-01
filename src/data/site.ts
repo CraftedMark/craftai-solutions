@@ -164,7 +164,7 @@ export const patchBays: PatchBay[] = [
       'Automated offsite backups with restore drills',
       'SSO, network segmentation and secret hygiene',
       '24/7 uptime probes and instant outage routing',
-      'Direct Slack or phone escalation to Mark',
+      'Direct Slack and phone escalation to on-call engineers',
     ],
     monolithFocus: 3,
   },
@@ -177,7 +177,7 @@ export const trunkSummary = {
   tag: 'Unified Stack',
   title: 'All Four Layers, One Signal Path',
   summary:
-    'Combine rack switching, automated pipelines, operational software, and ongoing monitoring under one engineer who owns how every layer talks to the next.',
+    'Combine rack switching, automated pipelines, operational software, and ongoing monitoring under one engineering team that owns how every layer talks to the next.',
   before: 'Three vendors blaming each other whenever Wi-Fi, ERP syncs, or internal apps stall.',
   after: 'Single topology, unified documentation, one direct accountability line from fiber to UI.',
   window: 'Phased rollout scoped in week 1',
@@ -221,7 +221,7 @@ export const corridorSteps: CorridorStep[] = [
     title: 'Telemetry & Direct Support',
     gate: 'GATE: CONTINUOUS UPTIME',
     cadence: 'ONGOING',
-    desc: 'Monitoring watches links, backups, certs, and queues while giving you a direct line to the engineer who built it. No ticket roulette after go-live.',
+    desc: 'Monitoring watches links, backups, certs, and queues while giving you a direct line to the engineers who built your stack. No tier-one ticket queues after go-live.',
   },
 ];
 
@@ -249,12 +249,41 @@ export const ledgerStats: LedgerStat[] = [
     prefix: '<',
     suffix: 'd',
     code: 'SLA.RESPONSE',
-    label: 'Direct principal response window',
+    label: 'Senior engineering response window',
   },
 ];
 
-export const operatorGuarantees = [
-  'Direct line to Mark, no account manager relay',
-  'Full topology docs, source ownership and training',
-  'Replies within one business day from Los Angeles',
+export interface PracticePod {
+  code: string;
+  title: string;
+  focus: string;
+}
+
+export const practicePods: PracticePod[] = [
+  {
+    code: 'POD.01 // NET',
+    title: 'Network & RF Architects',
+    focus: 'UniFi 10G switching, Wi-Fi 7, fiber trunks, Protect and Access',
+  },
+  {
+    code: 'POD.02 // AI',
+    title: 'AI & Workflow Engineers',
+    focus: 'Autonomous agents, ERP and EDI pipelines, human-in-the-loop ops',
+  },
+  {
+    code: 'POD.03 // APP',
+    title: 'Software & Data Systems',
+    focus: 'Web consoles, native Apple apps, hardened PostgreSQL APIs',
+  },
+  {
+    code: 'POD.04 // OPS',
+    title: 'Infrastructure & Reliability',
+    focus: 'Linux and macOS servers, verified 3-2-1 backups, 24/7 telemetry',
+  },
+];
+
+export const practiceGuarantees = [
+  'Senior specialists across hardware, AI, and software on every build',
+  'Full topology docs, source ownership, and team handoff training',
+  'Direct engineering response within one business day from Los Angeles',
 ];

@@ -1,14 +1,15 @@
-# Design System — craftai.solutions (`CAI-0360` Wireframe Metropolis)
+# Design System — craftai.solutions (`CAI-0360` Volumetric Morph -> Laser-Pierced Orb)
 
 ## Direction and feel
-Procedural CAD hidden-line wireframe city representing CraftAI Solutions' Los Angeles stack: aerial downtown skyline, banking street canyon, overhead intersection radar sweep, sub-surface infrastructure vault, and low-angle HQ tower lock. Obsidian Dark (`#06080d`) by default with crisp silver-white wireframes (`#eef2f8`), tactical orange focus/reticle (`#fb923c`), and optical cyan secondary (`#38bdf8`); Optical Lab Light (`#f3f5f9`) inverts cleanly to crisp architectural drafting lines (`#0b0f17` / `#c2410c`).
+Multi-discipline Los Angeles systems engineering practice (4 specialist pods: Network & RF, AI & Workflow, Software & Data, Infrastructure & Reliability) framed over a live 60,000-point volumetric Three.js GPU morph: commercial building with core conduit, full uncropped 42U data center rack, macro 10G SFP+ transceiver port, and laser-pierced Chiaroscuro particle orb with curl-noise plume. Obsidian Dark (`#06080d`) by default with ivory/silver/charcoal particles and molten ember (`#fb923c` / `#ea580c`) accent; Optical Lab Light (`#f3f5f9`) inverts cleanly with deep copper (`#c2410c`).
 
 ## Typography & Spacing
 - Display & body: `Geist` (`400-700`), tight optical tracking (`-0.04em` hero, `-0.03em` h2), zero synthetic italics.
 - Telemetry: `Geist Mono` (`400-600`), `tabular-nums`.
-- Base unit: `4px` (`0.25rem`); precision hardware radii `2px / 4px / 6px`.
+- Base unit: `4px` (`0.25rem`); precision hardware radii `2px / 4px / 6px`; `10px` `L`-corner optical plate registration ticks on `.patch-frame`, `.extrusion__hud`, `.operator-plate`, and `.uplink-form`.
 
 ## Key components
-- `src/scripts/city-flight-scene.ts`: Batched Three.js metropolis + spline packets + radar GLSL shader + sub-surface vault + 20s 5-shot cinema director timeline.
-- `src/components/TacticalHud.astro`: Perimeter viewfinder brackets, `CAI-0360`, compass, `ALT/DEPTH` ruler, `SECTORS` table, `FOV/ROLL/HDG`, 3D projected target reticle, aerial dive boot bar, and `RX` cinema subtitle capsule.
-- `src/components/StackPatchbay.astro`: Direct-manipulation 4-bay + `TRUNK` patch matrix synced live with the 3D radar target and `#contact` scope pills.
+- `src/scripts/point-cloud-scene.ts`: 60,000-point (32,000 mobile) Gaussian splat GPU morph (`01 Building -> 02 42U Rack -> 03 10G SFP+ Port -> 04 Particle Orb & Plume`), 5.2s wall-clock `?flight=1` auto-landing sequence, 4.2s boot sequence, and scroll-scrubbed ring morph.
+- `src/components/TacticalHud.astro`: Minimal Notch instrument HUD (`CAI-0360`, hairline perimeter brackets, bottom-left `L`-baseline with 4 hollow `1px` square stage nodes, 4-segment `RX` bar).
+- `src/components/StackPatchbay.astro`: Direct-manipulation 4-bay + `TRUNK` patch matrix synced live with `#contact` scope pills.
+- `src/pages/index.astro` (`#about` Practice plate): Integrated Systems Team overview with 2×2 hairline specialist-pod grid collapsing to `1fr` below `520px`.

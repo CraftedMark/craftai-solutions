@@ -8,7 +8,8 @@ import {
   patchBays,
   corridorSteps,
   ledgerStats,
-  operatorGuarantees,
+  practicePods,
+  practiceGuarantees,
 } from '../data/site';
 
 const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
@@ -35,7 +36,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
         <a href="#extrusion" class="nav-link">Strata</a>
         <a href="#services" class="nav-link">Patchbay</a>
         <a href="#process" class="nav-link">Protocol</a>
-        <a href="#about" class="nav-link">Principal</a>
+        <a href="#about" class="nav-link">Practice</a>
         <a href="#contact" class="nav-link">Uplink</a>
       </nav>
 
@@ -88,7 +89,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       <a href="#extrusion">Strata</a>
       <a href="#services">Patchbay</a>
       <a href="#process">Protocol</a>
-      <a href="#about">Principal</a>
+      <a href="#about">Practice</a>
       <a href="#contact">Uplink</a>
       <button type="button" class="util-btn util-btn--accent mono drawer-flight" id="drawer-flight-btn">
         Watch 3D Scan
@@ -117,7 +118,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
           </h1>
 
           <p class="hero__sub" data-hero>
-            We engineer UniFi networks, autonomous AI workflows, and bespoke software as one connected architecture. Built directly by Mark in Los Angeles, with zero agency handoff layers.
+            We engineer UniFi networks, autonomous AI workflows, and bespoke software as one connected architecture. Senior network, AI, and software engineers in Los Angeles operating as one accountable team.
           </p>
 
           <div class="hero__actions" data-hero>
@@ -154,7 +155,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
           </button>
           <button type="button" class="ledger-cell" data-jump-bay="infra">
             <span class="ledger-cell__code mono">LAX-04 // VAULT</span>
-            <span class="ledger-cell__label">Direct SLA Ops</span>
+            <span class="ledger-cell__label">Managed Infra &amp; SLA</span>
           </button>
         </div>
       </div>
@@ -241,8 +242,8 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       </div>
     </section>
 
-    <!-- ═══ FIELD LEDGER & PRINCIPAL ENGINEER ═══ -->
-    <section class="principal" id="about" aria-labelledby="principal-heading">
+    <!-- ═══ FIELD LEDGER & ENGINEERING PRACTICE ═══ -->
+    <section class="principal" id="about" aria-labelledby="practice-heading">
       <div class="container">
         <div class="ledger-strip reveal" aria-label="Operational track record">
           {ledgerStats.map((stat) => (
@@ -256,41 +257,50 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
 
         <div class="principal__grid">
           <div class="principal__story reveal">
-            <span class="coord mono">[04 // PRINCIPAL ENGINEER]</span>
-            <h2 id="principal-heading" class="section-title">
-              The person on the call is the engineer in your rack and repo.
+            <span class="coord mono">[04 // ENGINEERING PRACTICE]</span>
+            <h2 id="practice-heading" class="section-title">
+              Senior specialists across hardware, AI, and software. One accountable team.
             </h2>
             <p class="principal__text">
-              CraftAI Solutions is led directly by Mark in Los Angeles. No account managers, no handoffs to an unseen offshore queue, and no translation loss between the scope you approve and the system that lands in production.
+              CraftAI Solutions is a Los Angeles systems engineering practice uniting physical network architects, AI workflow engineers, and full-stack software builders under one roof. Every engagement is scoped and shipped by senior engineers, with zero account-manager relay or fragmented vendor handoffs.
             </p>
             <p class="principal__text">
-              You get a direct line to the engineer who surveys your floorplan, cables your switches, writes your agent pipelines, and documents every runbook so your team keeps full ownership.
+              From RF floorplan surveys and 10G SFP+ racks to production agent pipelines, native operational apps, and 24/7 infrastructure telemetry, our team delivers one cohesive architecture and documents every runbook so your organization retains full ownership.
             </p>
           </div>
 
-          <aside class="operator-plate reveal" aria-label="Mark operator profile">
+          <aside class="operator-plate reveal" aria-label="CraftAI engineering pods and commitments">
             <div class="operator-plate__bar mono">
-              <span>OP-01 // LA</span>
-              <span>DIRECT LINE</span>
+              <span>CRAFTAI // LAX-HQ</span>
+              <span>4 SPECIALIST PODS</span>
             </div>
             <div class="operator-plate__body">
               <div class="operator-plate__id">
-                <div class="operator-plate__monogram mono" aria-hidden="true">M</div>
+                <div class="operator-plate__monogram mono" aria-hidden="true">CAI</div>
                 <div>
-                  <h3 class="operator-plate__name">Mark</h3>
-                  <p class="operator-plate__role mono">FOUNDER & PRINCIPAL ENGINEER</p>
+                  <h3 class="operator-plate__name">Integrated Systems Team</h3>
+                  <p class="operator-plate__role mono">LOS ANGELES, CA · NETWORKS + AI + SOFTWARE</p>
                 </div>
               </div>
+              <div class="practice-pods" role="list" aria-label="Engineering specialist pods">
+                {practicePods.map((pod) => (
+                  <div class="practice-pod" role="listitem">
+                    <span class="practice-pod__code mono">{pod.code}</span>
+                    <span class="practice-pod__title">{pod.title}</span>
+                    <span class="practice-pod__focus">{pod.focus}</span>
+                  </div>
+                ))}
+              </div>
               <ul class="operator-plate__list">
-                {operatorGuarantees.map((line) => (
+                {practiceGuarantees.map((line) => (
                   <li>
                     <span class="operator-plate__sq" aria-hidden="true"></span>
                     <span>{line}</span>
                   </li>
                 ))}
               </ul>
-              <a href={`mailto:${telemetryMeta.email}`} class="operator-plate__mail mono">
-                {telemetryMeta.email}
+              <a href="#contact" class="operator-plate__mail mono">
+                Scope an engagement with our team
               </a>
             </div>
           </aside>
@@ -305,11 +315,11 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
           <span class="coord mono">[05 // CONTACT UPLINK]</span>
           <h2 id="uplink-heading" class="section-title">Ready to replace duct tape with architecture?</h2>
           <p class="uplink__sub">
-            Select the layers involved and describe your current setup. You get a direct reply with honest options, no pitch deck and no pressure.
+            Select the layers involved and describe your current setup. Our engineering team reviews every brief and replies with clear architectural options, timeline, and scope.
           </p>
           <div class="uplink__direct mono">
-            <span>DIRECT MAIL</span>
-            <a href={`mailto:${telemetryMeta.email}`}>{telemetryMeta.email}</a>
+            <span>ENGINEERING INTAKE</span>
+            <a href={`mailto:${telemetryMeta.email}?subject=CraftAI%20Solutions%20Project%20Brief`}>Direct email intake</a>
           </div>
         </div>
 
@@ -434,7 +444,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       </button>
 
       <div class="footer__right mono">
-        <a href={`mailto:${telemetryMeta.email}`}>{telemetryMeta.email}</a>
+        <a href={`mailto:${telemetryMeta.email}?subject=CraftAI%20Solutions%20Project%20Brief`}>EMAIL ENGINEERING</a>
         <span>&copy; {new Date().getFullYear()} LOS ANGELES, CA</span>
       </div>
     </div>
@@ -989,7 +999,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
 
     let firstInvalid: HTMLInputElement | HTMLTextAreaElement | null = null;
     if (!nameVal) {
-      setFieldError(nameInput, errName, 'Enter your name so Mark knows who to reply to.');
+      setFieldError(nameInput, errName, 'Enter your name so our engineering team knows who to reply to.');
       firstInvalid = firstInvalid || nameInput;
     } else setFieldError(nameInput, errName, '');
 
@@ -1020,14 +1030,14 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       if (res.ok) {
         form.reset();
         syncScopeInput();
-        statusEl.textContent = 'Brief received. Mark will reply within one business day.';
+        statusEl.textContent = 'Brief received. Our engineering team will reply within one business day.';
         statusEl.hidden = false;
       } else {
-        alertEl.textContent = 'Unable to send brief right now. Email mark@craftai.solutions directly; your text is preserved above.';
+        alertEl.textContent = 'Unable to send brief right now. Use the direct email intake link on this page; your text is preserved above.';
         alertEl.hidden = false;
       }
     } catch {
-      alertEl.textContent = 'Connection failed. Check your network or email mark@craftai.solutions directly; your text is preserved above.';
+      alertEl.textContent = 'Connection failed. Check your network or use the direct email intake link; your text is preserved above.';
       alertEl.hidden = false;
     } finally {
       submitBtn.classList.remove('loading');
@@ -1828,7 +1838,8 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     border-radius: var(--radius-sm);
     background: var(--signal-solid);
     color: var(--ink-inverse);
-    font-size: 1.35rem;
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
     font-weight: 600;
     display: flex;
     align-items: center;
@@ -1838,6 +1849,49 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
 
   .operator-plate__name { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.15; color: var(--ink-primary); }
   .operator-plate__role { font-size: 0.75rem; color: var(--ink-tertiary); letter-spacing: 0.05em; margin-block-start: 0.2rem; }
+
+  .practice-pods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+
+  .practice-pod {
+    padding: 0.75rem;
+    border: 1px solid var(--line-grid);
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--bg-canvas) 45%, var(--bg-surface));
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .practice-pod__code {
+    font-size: 0.6875rem;
+    color: var(--signal-accent);
+    letter-spacing: 0.06em;
+  }
+
+  .practice-pod__title {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink-primary);
+  }
+
+  .practice-pod__focus {
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--ink-secondary);
+  }
+
+  @media (max-width: 520px) {
+    .practice-pods {
+      grid-template-columns: 1fr;
+    }
+  }
 
   .operator-plate__list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
   .operator-plate__list li { display: flex; align-items: baseline; gap: 0.65rem; font-size: 0.9375rem; color: var(--ink-secondary); line-height: 1.45; }

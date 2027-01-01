@@ -25,6 +25,7 @@ Source revision: branch `feat/rigley-optical-monolith` -> `main` (from `343a6c7`
 - `pc1` (18k points): Revealed blocky `PointsMaterial` squares in Stage 3 Port, cropped 42U Rack top/bottom, hollow blue atom Orb, busy cockpit HUD, and `dt`-clamped timing missing `auto-land` at `6.8s`.
 - `pc2`: Rebuilt to 60k silky Gaussian splats inspired by `DehgxUQg9Xe` and `Dd6M4e_sfJv`, monochrome ivory/silver/charcoal + molten ember laser spine, uncropped 42U Rack, minimal Notch `L`-baseline HUD, topbar `BLDG/RACK/PORT/ORB` square rail, optical plate registration corners, and real wall-clock `5.2s` auto-land timer (`flightModeActive: false`, `heroActionsOpacity: "1"`, `consoleErrors: []`, `pageErrors: []`, zero overflow at `320..1440`).
 - `pc3`: Feathered `laserGeo` (`width = 6.0`, `smoothstep` edge fade) and `atmosGeo` to remove faint plane boundary edges in both dark and light modes, and pulled portrait mobile `stage4-orb` camera back (`1.62x`).
+- `team1`: Reframed entire site from solo principal framing to an integrated 4-pod Los Angeles engineering practice (`Network & RF Architects`, `AI & Workflow Engineers`, `Software & Data Systems`, `Infrastructure & Reliability`), removed visible personal/founder/raw-email references from UI copy and JSON-LD, while preserving live Formspree and `mailto:` routing under the hood.
 
 ## Screen approval
 
