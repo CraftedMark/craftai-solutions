@@ -1,0 +1,775 @@
+---
+// Tactical Reconnaissance HUD + Live Aerial Boot Calibration + Cinema Flight Overlay
+// Inspired by mirudake.ai (https://www.instagram.com/reel/Dg2eA0HhuvD/)
+const sectors = [
+  { short: 'LAX-01', name: 'UNIFI CORE' },
+  { short: 'LAX-02', name: 'AI MATRIX' },
+  { short: 'LAX-03', name: 'SOFTWARE' },
+  { short: 'LAX-04', name: 'OPS VAULT' },
+];
+---
+
+<div class="tactical-hud mono" id="tactical-hud" aria-hidden="false">
+  <!-- 4 Perimeter viewfinder L-brackets -->
+  <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+  <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+  <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+  <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
+  <!-- Top-left TRACE / CAI-0360 readout -->
+  <div class="hud-tl" aria-hidden="true">
+    <span class="hud-mode" id="hud-mode">TRACE</span>
+    <span class="hud-trace" id="hud-trace">CAI-0360</span>
+    <span class="hud-sub">GRID 3.2 x 3.6 M · LAX METRO</span>
+  </div>
+
+  <!-- Top-center sliding compass heading tape -->
+  <div class="hud-compass" aria-hidden="true">
+    <span class="hud-compass__tick">270</span>
+    <span class="hud-compass__box" id="hud-hdg-box">334</span>
+    <span class="hud-compass__tick">045</span>
+    <span class="hud-compass__caret"></span>
+  </div>
+
+  <!-- Top-right clock, frame counter & orange target callout -->
+  <div class="hud-tr">
+    <div class="hud-clock-group" aria-hidden="true">
+      <span class="hud-tz">PST</span>
+      <span class="hud-clock" id="hud-clock">08:11:05</span>
+      <span class="hud-fr" id="hud-fr">FR 000001 LINK 4/4</span>
+    </div>
+    <div class="hud-target-info" aria-hidden="true">
+      <span class="hud-target-info__name" id="hud-target-name">LAX-01 // UNIFI 10G CORE</span>
+      <span class="hud-target-info__coords" id="hud-target-coords">34.0522 N 118.2437 W</span>
+    </div>
+    <button
+      type="button"
+      class="hud-exit-btn"
+      id="flight-exit-btn"
+      aria-label="Exit 3D flight mode and return to site"
+    >
+      Exit Flight<span class="hud-exit-kbd"> [ESC]</span>
+    </button>
+  </div>
+
+  <!-- Right-edge vertical graduated Altitude / Depth ruler -->
+  <div class="hud-alt" aria-hidden="true">
+    <span class="hud-alt__tick">+400</span>
+    <span class="hud-alt__tick">+200</span>
+    <span class="hud-alt__tick">0 GL</span>
+    <span class="hud-alt__tick">-020</span>
+    <div class="hud-alt__line"></div>
+    <div class="hud-alt__pointer" id="hud-alt-pointer">
+      <span class="hud-alt__lbl" id="hud-alt-lbl">ALT</span>
+      <span class="hud-alt__val" id="hud-alt-val">0245.0 M</span>
+    </div>
+  </div>
+
+  <!-- Bottom-left SECTORS scan table -->
+  <div class="hud-sectors" aria-hidden="true">
+    <span class="hud-sectors__title">SECTORS</span>
+    <ul class="hud-sectors__list" id="hud-sectors-list">
+      {sectors.map((s, i) => (
+        <li class={`hud-sector ${i === 0 ? 'is-active' : ''}`} data-sector-row={String(i)}>
+          <span class="hud-sector__code">{s.short}</span>
+          <span class="hud-sector__name">{s.name}</span>
+          <span class="hud-sector__state" data-sector-state>{i === 0 ? 'SCAN' : 'PEND'}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <!-- Bottom-right camera optics readout (FOV / ROLL / HDG) -->
+  <div class="hud-optics" aria-hidden="true">
+    <div class="hud-opt">
+      <span class="hud-opt__k">FOV</span>
+      <span class="hud-opt__v" id="hud-fov">46.0</span>
+    </div>
+    <div class="hud-opt">
+      <span class="hud-opt__k">ROLL</span>
+      <span class="hud-opt__v" id="hud-roll">+0.0</span>
+    </div>
+    <div class="hud-opt">
+      <span class="hud-opt__k">HDG</span>
+      <span class="hud-opt__v hud-opt__v--accent" id="hud-hdg">334</span>
+    </div>
+  </div>
+
+  <!-- 3D-to-2D projected orange Target Reticle -->
+  <div class="hud-reticle" id="hud-reticle" aria-hidden="true">
+    <div class="hud-reticle__box">
+      <span class="ret-c ret-c--tl"></span>
+      <span class="ret-c ret-c--tr"></span>
+      <span class="ret-c ret-c--bl"></span>
+      <span class="ret-c ret-c--br"></span>
+    </div>
+    <svg class="hud-reticle__leader" viewBox="0 0 56 44" aria-hidden="true">
+      <polyline points="2,42 20,8 56,8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" />
+    </svg>
+    <span class="hud-reticle__tag" id="hud-reticle-tag">TGT-01 // UNIFI 10G</span>
+  </div>
+
+  <!-- Opening live aerial dive calibration strip (transparent over live 3D city!) -->
+  <div class="boot-strip" id="boot-strip" role="region" aria-label="3D city dive initialization">
+    <div class="boot-strip__row">
+      <span class="boot-strip__dot" aria-hidden="true"></span>
+      <span class="boot-strip__text" id="boot-strip-text" aria-live="polite">
+        RESYNC // CAI-0360 · LOAD 000%
+      </span>
+      <button type="button" class="boot-strip__skip" id="boot-skip-btn">
+        Skip [ESC]
+      </button>
+    </div>
+    <div class="boot-strip__track">
+      <div class="boot-strip__fill" id="boot-strip-fill"></div>
+    </div>
+  </div>
+
+  <!-- Cinema Flight subtitle bar (mirudake.ai ▪ RX | ...) -->
+  <div class="flight-bar" id="flight-bar" aria-live="polite">
+    <div class="flight-bar__shots" id="flight-shots" aria-hidden="true">
+      <span data-shot="0" class="is-on"></span>
+      <span data-shot="1"></span>
+      <span data-shot="2"></span>
+      <span data-shot="3"></span>
+      <span data-shot="4"></span>
+    </div>
+    <p class="flight-bar__caption">
+      <span class="flight-bar__rx">RX</span>
+      <span id="flight-rx-text">Los Angeles, mapped as one connected optical stack: UniFi networks, AI agents, and custom software.</span>
+    </p>
+  </div>
+</div>
+
+<style>
+  .tactical-hud {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    overflow: hidden;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-primary);
+  }
+
+  html.flight-mode .tactical-hud,
+  html.booting .tactical-hud {
+    z-index: 210;
+  }
+
+  /* 4 perimeter corner brackets */
+  .hud-corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--line-strong);
+    border-style: solid;
+  }
+
+  .hud-corner--tl { top: 14px; left: 14px; border-width: 1px 0 0 1px; }
+  .hud-corner--tr { top: 14px; right: 14px; border-width: 1px 1px 0 0; }
+  .hud-corner--bl { bottom: 14px; left: 14px; border-width: 0 0 1px 1px; }
+  .hud-corner--br { bottom: 14px; right: 14px; border-width: 0 1px 1px 0; }
+
+  /* During normal scrolling, push perimeter HUD cleanly out of content overlap */
+  .hud-tl,
+  .hud-compass,
+  .hud-tr,
+  .hud-alt,
+  .hud-sectors,
+  .hud-optics {
+    position: absolute;
+    opacity: 0;
+    transition: opacity 280ms ease;
+  }
+
+  html.flight-mode .hud-tl,
+  html.flight-mode .hud-compass,
+  html.flight-mode .hud-tr,
+  html.flight-mode .hud-alt,
+  html.flight-mode .hud-sectors,
+  html.flight-mode .hud-optics,
+  html.booting .hud-tl,
+  html.booting .hud-compass,
+  html.booting .hud-tr,
+  html.booting .hud-alt,
+  html.booting .hud-sectors,
+  html.booting .hud-optics {
+    opacity: 1;
+  }
+
+  /* Top-left */
+  .hud-tl {
+    top: 22px;
+    left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.45rem 0.65rem;
+    background: color-mix(in srgb, var(--bg-panel) 80%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .hud-mode {
+    font-size: 0.6875rem;
+    color: var(--signal-accent);
+    font-weight: 600;
+  }
+
+  .hud-trace {
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+  }
+
+  .hud-sub {
+    font-size: 0.6875rem;
+    color: var(--ink-tertiary);
+    margin-top: 0.25rem;
+  }
+
+  /* Top-center compass */
+  .hud-compass {
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    font-size: 0.6875rem;
+    color: var(--ink-tertiary);
+  }
+
+  .hud-compass__box {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--signal-accent);
+    color: var(--signal-accent);
+    font-weight: 600;
+    font-size: 0.75rem;
+    background: var(--bg-panel);
+  }
+
+  .hud-compass__caret {
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-bottom: 5px solid var(--signal-accent);
+  }
+
+  /* Top-right clock + target info + exit control */
+  .hud-tr {
+    top: 22px;
+    right: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.45rem;
+    text-align: end;
+    padding: 0.45rem 0.65rem;
+    background: color-mix(in srgb, var(--bg-panel) 80%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .hud-clock-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
+  }
+
+  .hud-tz {
+    font-size: 0.6875rem;
+    color: var(--ink-tertiary);
+  }
+
+  .hud-clock {
+    font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+    font-weight: 600;
+    line-height: 1.05;
+    color: var(--ink-primary);
+  }
+
+  .hud-fr {
+    font-size: 0.6875rem;
+    color: var(--ink-tertiary);
+  }
+
+  .hud-target-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.1rem;
+    margin-top: 0.35rem;
+  }
+
+  .hud-target-info__name {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--signal-accent);
+  }
+
+  .hud-target-info__coords {
+    font-size: 0.6875rem;
+    color: var(--ink-secondary);
+  }
+
+  .hud-exit-btn {
+    display: none;
+    pointer-events: auto;
+    min-height: 44px;
+    padding: 0.45rem 0.95rem;
+    margin-top: 0.45rem;
+    border: 1px solid var(--signal-accent);
+    border-radius: var(--radius-xs);
+    background: var(--bg-panel);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    outline: none;
+    transition: transform 150ms var(--ease-out-ui), background-color 150ms ease;
+  }
+
+  .hud-exit-btn:focus-visible {
+    box-shadow: 0 0 0 2px var(--bg-canvas), 0 0 0 4px var(--signal-accent);
+  }
+
+  html.flight-mode .hud-exit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .hud-exit-btn:active {
+    transform: scale(0.96);
+  }
+
+  @media (hover: hover) {
+    .hud-exit-btn:hover {
+      background: var(--signal-accent);
+      color: var(--ink-inverse);
+    }
+  }
+
+  /* Right vertical altitude / depth ruler */
+  .hud-alt {
+    right: 26px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: min(46vh, 360px);
+    width: 96px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-inline-end: 10px;
+    font-size: 0.6875rem;
+    color: var(--ink-tertiary);
+  }
+
+  .hud-alt__line {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--line-strong);
+  }
+
+  .hud-alt__pointer {
+    position: absolute;
+    right: 4px;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 0.2rem 0.45rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--signal-accent);
+    border-radius: 2px;
+    transform: translateY(80px);
+    will-change: transform;
+  }
+
+  .hud-alt__lbl {
+    font-size: 0.625rem;
+    color: var(--signal-accent);
+    font-weight: 600;
+  }
+
+  .hud-alt__val {
+    font-size: 0.75rem;
+    color: var(--ink-primary);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Bottom-left SECTORS scan table */
+  .hud-sectors {
+    bottom: 24px;
+    left: 24px;
+    width: min(268px, 60vw);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--line-grid);
+    background: color-mix(in srgb, var(--bg-panel) 88%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+
+  .hud-sectors__title {
+    font-size: 0.6875rem;
+    color: var(--ink-tertiary);
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid var(--line-grid);
+  }
+
+  .hud-sectors__list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .hud-sector {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.16rem 0.35rem;
+    font-size: 0.6875rem;
+    color: var(--ink-tertiary);
+    border-radius: 1px;
+  }
+
+  .hud-sector.is-active {
+    background: rgba(251, 146, 60, 0.12);
+    color: var(--ink-primary);
+  }
+
+  .hud-sector.is-active .hud-sector__state {
+    color: var(--signal-accent);
+    font-weight: 600;
+  }
+
+  .hud-sector__code {
+    color: var(--ink-secondary);
+  }
+
+  /* Bottom-right FOV/ROLL/HDG */
+  .hud-optics {
+    bottom: 28px;
+    right: 28px;
+    display: flex;
+    gap: 1.25rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--line-grid);
+    background: var(--bg-panel);
+  }
+
+  .hud-opt {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    align-items: flex-end;
+  }
+
+  .hud-opt__k {
+    font-size: 0.625rem;
+    color: var(--ink-tertiary);
+  }
+
+  .hud-opt__v {
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--ink-primary);
+  }
+
+  .hud-opt__v--accent {
+    color: var(--signal-accent);
+  }
+
+  /* 3D-to-2D projected Target Reticle */
+  .hud-reticle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    will-change: transform, opacity;
+    color: var(--signal-accent);
+    transition: opacity 200ms ease;
+  }
+
+  .hud-reticle.is-visible {
+    opacity: 0.95;
+  }
+
+  .hud-reticle__box {
+    position: absolute;
+    width: 68px;
+    height: 68px;
+    transform: translate(-50%, -50%);
+  }
+
+  .ret-c {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    border-color: var(--signal-accent);
+    border-style: solid;
+  }
+
+  .ret-c--tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+  .ret-c--tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+  .ret-c--bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+  .ret-c--br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+
+  .hud-reticle__leader {
+    position: absolute;
+    left: 30px;
+    top: -66px;
+    display: block;
+    width: 56px;
+    height: 44px;
+    max-width: none;
+    overflow: visible;
+    color: var(--signal-accent);
+  }
+
+  .hud-reticle__leader polyline {
+    stroke: var(--signal-accent);
+    stroke-width: 1.75;
+    fill: none;
+  }
+
+  .hud-reticle__tag {
+    position: absolute;
+    left: 86px;
+    top: -71px;
+    white-space: nowrap;
+    padding: 0.22rem 0.5rem;
+    background: var(--bg-panel);
+    border: 1px solid var(--signal-accent);
+    color: var(--signal-accent);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* Opening Live Aerial Boot Calibration Strip */
+  .boot-strip {
+    display: none;
+    position: absolute;
+    bottom: max(28px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, calc(100vw - 32px));
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-xs);
+    background: var(--bg-panel);
+    pointer-events: auto;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  html.booting .boot-strip {
+    display: flex;
+  }
+
+  .boot-strip__row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .boot-strip__dot {
+    width: 8px;
+    height: 8px;
+    background: var(--signal-accent);
+    flex-shrink: 0;
+  }
+
+  .boot-strip__text {
+    font-size: 0.75rem;
+    color: var(--ink-primary);
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .boot-strip__skip {
+    min-height: 36px;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-xs);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .boot-strip__track {
+    width: 100%;
+    height: 2px;
+    background: var(--line-grid);
+    overflow: hidden;
+  }
+
+  .boot-strip__fill {
+    height: 100%;
+    width: 100%;
+    background: var(--signal-accent);
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+
+  /* Cinema Flight subtitle capsule (mirudake.ai ▪ RX | ...) */
+  .flight-bar {
+    display: none;
+    position: absolute;
+    bottom: max(28px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(680px, calc(100vw - 32px));
+    padding: 0.85rem 1.15rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-xs);
+    background: var(--bg-panel);
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  html.flight-mode .flight-bar {
+    display: flex;
+  }
+
+  .flight-bar__shots {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.35rem;
+  }
+
+  .flight-bar__shots span {
+    height: 2px;
+    background: var(--line-strong);
+  }
+
+  .flight-bar__shots span.is-on {
+    background: var(--signal-accent);
+  }
+
+  .flight-bar__caption {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--ink-primary);
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+  }
+
+  .flight-bar__rx {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    color: var(--signal-accent);
+    padding: 0.1rem 0.35rem;
+    border: 1px solid var(--signal-accent);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 768px) {
+    .hud-compass,
+    .hud-alt,
+    .hud-sectors,
+    .hud-optics {
+      display: none;
+    }
+
+    html.flight-mode .hud-compass,
+    html.flight-mode .hud-sectors {
+      display: none;
+    }
+
+    html.flight-mode .hud-optics {
+      display: flex;
+      bottom: calc(max(24px, env(safe-area-inset-bottom)) + 148px);
+      right: 18px;
+      gap: 0.85rem;
+      padding: 0.45rem 0.7rem;
+      white-space: nowrap;
+    }
+
+    .hud-tl {
+      top: 18px;
+      left: 16px;
+    }
+
+    .hud-sub {
+      display: none;
+    }
+
+    .hud-tr {
+      top: 18px;
+      right: 16px;
+      gap: 0.4rem;
+    }
+
+    .hud-exit-btn {
+      margin-top: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.6875rem;
+      white-space: nowrap;
+    }
+
+    .hud-exit-kbd {
+      display: none;
+    }
+
+    .hud-target-info {
+      display: none;
+    }
+
+    .hud-reticle__leader,
+    .hud-reticle__tag {
+      display: none;
+    }
+
+    .flight-bar {
+      bottom: max(20px, env(safe-area-inset-bottom));
+      padding: 0.75rem 0.9rem;
+    }
+
+    .flight-bar__caption {
+      font-size: 0.875rem;
+    }
+
+    .boot-strip__text {
+      font-size: 0.6875rem;
+    }
+  }
+</style>

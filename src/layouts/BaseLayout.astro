@@ -87,17 +87,25 @@ const jsonLd = {
         root.classList.add('dark');
       }
 
+      var params = new URLSearchParams(location.search);
+      var wantsFlight = params.get('flight') === '1';
+      if (wantsFlight) {
+        root.classList.add('flight-mode');
+      }
+
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         root.classList.add('anime');
-        root.classList.add('booting');
+        if (!wantsFlight) {
+          root.classList.add('booting');
+          if (params.get('boot') !== 'hold') {
+            window.__bootFailsafe = setTimeout(function () {
+              root.classList.remove('booting');
+            }, 4200);
+          }
+        }
         window.__animeFailsafe = setTimeout(function () {
           root.classList.remove('anime');
-        }, 4000);
-        if (location.search.indexOf('boot=hold') === -1) {
-          window.__bootFailsafe = setTimeout(function () {
-            root.classList.remove('booting');
-          }, 3500);
-        }
+        }, 4600);
       }
     })();
   </script>
@@ -109,7 +117,8 @@ const jsonLd = {
     if (
       'serviceWorker' in navigator &&
       location.hostname !== 'localhost' &&
-      location.hostname !== '127.0.0.1'
+      location.hostname !== '127.0.0.1' &&
+      location.hostname.indexOf('.trycloudflare.com') === -1
     ) {
       navigator.serviceWorker.register('/sw.js').catch(function () {});
     }
@@ -129,7 +138,7 @@ const jsonLd = {
     --bg-canvas: #f3f5f9;
     --bg-surface: #fafbfd;
     --bg-elevated: #e8ecf3;
-    --bg-chrome: rgba(243, 245, 249, 0.86);
+    --bg-chrome: rgba(243, 245, 249, 0.88);
     --bg-input: #e9edf4;
     --bg-panel: rgba(250, 251, 253, 0.93);
     --bg-panel-solid: #fafbfd;
@@ -138,7 +147,8 @@ const jsonLd = {
     --ink-tertiary: #526075;
     --ink-inverse: #fafbfd;
     --signal-solid: #0b0f17;
-    --signal-cyan: #0e7490;
+    --signal-accent: #c2410c;
+    --signal-cyan: #0369a1;
     --signal-blue: #1d4ed8;
     --signal-amber: #b45309;
     --signal-ok: #15803d;
@@ -147,12 +157,12 @@ const jsonLd = {
     --signal-err: #b91c1c;
     --signal-err-bg: rgba(185, 28, 28, 0.08);
     --signal-err-border: rgba(185, 28, 28, 0.30);
-    --line-grid: rgba(11, 15, 23, 0.09);
-    --line-strong: rgba(11, 15, 23, 0.22);
+    --line-grid: rgba(11, 15, 23, 0.10);
+    --line-strong: rgba(11, 15, 23, 0.24);
     --border-control: #738299;
-    --focus-ring: #1d4ed8;
-    --scrim-left: rgba(243, 245, 249, 0.82);
-    --grid-dot: rgba(11, 15, 23, 0.06);
+    --focus-ring: #c2410c;
+    --scrim-left: rgba(243, 245, 249, 0.86);
+    --grid-dot: rgba(11, 15, 23, 0.045);
 
     /* Typography */
     --font-display: 'Geist', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
@@ -176,16 +186,17 @@ const jsonLd = {
     --bg-canvas: #06080d;
     --bg-surface: #0c1018;
     --bg-elevated: #121824;
-    --bg-chrome: rgba(8, 11, 17, 0.82);
+    --bg-chrome: rgba(6, 8, 13, 0.78);
     --bg-input: #090d14;
-    --bg-panel: rgba(10, 14, 22, 0.90);
+    --bg-panel: rgba(8, 11, 17, 0.88);
     --bg-panel-solid: #0c1018;
     --ink-primary: #eef2f8;
-    --ink-secondary: #a3b1c6;
-    --ink-tertiary: #7d8ca3;
+    --ink-secondary: #b0bdd1;
+    --ink-tertiary: #8494ab;
     --ink-inverse: #06080d;
     --signal-solid: #eef2f8;
-    --signal-cyan: #67e8f9;
+    --signal-accent: #fb923c;
+    --signal-cyan: #38bdf8;
     --signal-blue: #60a5fa;
     --signal-amber: #fbbf24;
     --signal-ok: #4ade80;
@@ -194,12 +205,12 @@ const jsonLd = {
     --signal-err: #f87171;
     --signal-err-bg: rgba(248, 113, 113, 0.09);
     --signal-err-border: rgba(248, 113, 113, 0.32);
-    --line-grid: rgba(238, 242, 248, 0.09);
-    --line-strong: rgba(238, 242, 248, 0.22);
-    --border-control: #3a4659;
-    --focus-ring: #67e8f9;
-    --scrim-left: rgba(6, 8, 13, 0.78);
-    --grid-dot: rgba(238, 242, 248, 0.04);
+    --line-grid: rgba(238, 242, 248, 0.10);
+    --line-strong: rgba(238, 242, 248, 0.24);
+    --border-control: #425066;
+    --focus-ring: #fb923c;
+    --scrim-left: rgba(6, 8, 13, 0.82);
+    --grid-dot: rgba(238, 242, 248, 0.03);
     color-scheme: dark;
   }
 
@@ -273,6 +284,36 @@ const jsonLd = {
     background-position: top center;
   }
 
+  /* Full-screen unobstructed cinema flight mode */
+  html.flight-mode,
+  html.flight-mode body {
+    overflow: hidden;
+  }
+
+  html.flight-mode #main,
+  html.flight-mode .footer,
+  html.flight-mode .gl-scrim,
+  html.flight-mode .topbar {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
+
+  /* Hide page cards cleanly during the opening live aerial dive */
+  html.booting #main,
+  html.booting .footer,
+  html.booting .gl-scrim,
+  html.booting .topbar {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #main,
+  .footer,
+  .gl-scrim,
+  .topbar {
+    transition: opacity 420ms var(--ease-out-expo);
+  }
+
   img, svg {
     display: block;
     max-width: 100%;
@@ -289,7 +330,7 @@ const jsonLd = {
   }
 
   ::selection {
-    background: var(--signal-solid);
+    background: var(--signal-accent);
     color: var(--ink-inverse);
   }
 
@@ -348,13 +389,6 @@ const jsonLd = {
     font-variant-numeric: tabular-nums;
   }
 
-  /* Boot loader fallback visibility guard */
-  html:not(.booting) .bootloader:not(.is-replaying) {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-
   /* Entrance reveal guard: only hidden when JS confirmed pre-paint */
   html.anime .reveal {
     opacity: 0;
@@ -387,7 +421,7 @@ const jsonLd = {
     justify-content: center;
     gap: 0.5rem;
     min-height: 44px;
-    padding: 0.7rem 1.35rem;
+    padding: 0.7rem 1.3rem;
     border-radius: var(--radius-sm);
     font-family: var(--font-display);
     font-size: 0.9375rem;
@@ -409,24 +443,25 @@ const jsonLd = {
     border-color: var(--signal-solid);
   }
 
+  .btn--accent {
+    background: var(--signal-accent);
+    color: #06080d;
+    border-color: var(--signal-accent);
+  }
+
+  html:not(.dark) .btn--accent {
+    color: #fafbfd;
+  }
+
   .btn--ghost {
     background: var(--bg-panel);
     color: var(--ink-primary);
     border-color: var(--border-control);
   }
 
-  .btn--sm {
-    min-height: 36px;
-    padding: 0.45rem 0.9rem;
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
   @media (hover: hover) {
-    .btn--solid:not(:disabled):hover {
+    .btn--solid:not(:disabled):hover,
+    .btn--accent:not(:disabled):hover {
       opacity: 0.9;
     }
 

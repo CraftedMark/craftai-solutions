@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BootLoader from '../components/BootLoader.astro';
+import TacticalHud from '../components/TacticalHud.astro';
 import StackPatchbay from '../components/StackPatchbay.astro';
 import {
   telemetryMeta,
@@ -15,7 +15,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
 ---
 
 <BaseLayout title="Networks, AI Automation & Software">
-  <BootLoader />
+  <TacticalHud />
 
   <!-- ═══ TOP TELEMETRY CHROME ═══ -->
   <header class="topbar" id="topbar">
@@ -40,14 +40,14 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       </nav>
 
       <div class="topbar__utils">
-        <span class="z-depth mono" id="z-depth" aria-hidden="true">Z:0.00</span>
+        <span class="z-depth mono" id="z-depth" aria-hidden="true">ALT:245</span>
         <button
           type="button"
-          class="util-btn mono"
-          id="replay-boot-btn"
-          aria-label="Replay optical boot loading visualization"
+          class="util-btn util-btn--accent mono"
+          id="flight-launch-btn"
+          aria-label="Launch full-screen 3D city flight animation"
         >
-          BOOT
+          FLIGHT
         </button>
         <button
           type="button"
@@ -77,15 +77,15 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       <a href="#process">Protocol</a>
       <a href="#about">Principal</a>
       <a href="#contact">Uplink</a>
-      <button type="button" class="util-btn mono drawer-boot" id="drawer-replay-boot">
-        Replay boot sequence
+      <button type="button" class="util-btn util-btn--accent mono drawer-flight" id="drawer-flight-btn">
+        Watch 3D Flight
       </button>
     </div>
 
     <div class="topbar__progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <!-- ═══ LIVE 3D ARCHITECTURAL MONOLITH & FIBER CANVAS ═══ -->
+  <!-- ═══ LIVE PROCEDURAL 3D WIREFRAME METROPOLIS & SUB-SURFACE VAULT ═══ -->
   <canvas id="gl-canvas" class="gl-bg" aria-hidden="true"></canvas>
   <div class="gl-scrim" aria-hidden="true"></div>
 
@@ -96,7 +96,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
         <div class="hero__content" id="hero-content">
           <div class="hero__eyebrow mono" data-hero>
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>[00 // {telemetryMeta.origin} · NETWORKS + AI + SOFTWARE]</span>
+            <span>[CAI-0360 // {telemetryMeta.origin} · NETWORKS + AI + SOFTWARE]</span>
           </div>
 
           <h1 class="hero__title" id="hero-title">
@@ -104,10 +104,14 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
           </h1>
 
           <p class="hero__sub" data-hero>
-            We engineer UniFi networks, autonomous AI workflows, and bespoke software as one connected optical stack. Built directly by Mark in Los Angeles, with zero agency handoff layers.
+            We engineer UniFi networks, autonomous AI workflows, and bespoke software as one connected architecture. Built directly by Mark in Los Angeles, with zero agency handoff layers.
           </p>
 
           <div class="hero__actions" data-hero>
+            <button type="button" class="btn btn--accent" id="hero-flight-btn">
+              <span aria-hidden="true">&#9654;</span>
+              <span>Watch 3D Flight</span>
+            </button>
             <a href="#contact" class="btn btn--solid">Scope your stack</a>
             <a href="#services" class="btn btn--ghost">Inspect the patchbay</a>
           </div>
@@ -115,7 +119,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
           <div class="hero__coords mono" data-hero>
             <span>{telemetryMeta.coords}</span>
             <span>{telemetryMeta.status}</span>
-            <span>LIVE WEBGL 3D</span>
+            <span>LIVE THREE.JS 3D</span>
           </div>
         </div>
       </div>
@@ -124,26 +128,26 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       <div class="container hero__ledger-wrap" data-hero>
         <div class="signal-ledger" aria-label="Quick jump to service bay">
           <button type="button" class="ledger-cell" data-jump-bay="unifi">
-            <span class="ledger-cell__code mono">SFP+ // 01</span>
+            <span class="ledger-cell__code mono">LAX-01 // SFP+</span>
             <span class="ledger-cell__label">UniFi Networks</span>
           </button>
           <button type="button" class="ledger-cell" data-jump-bay="ai">
-            <span class="ledger-cell__code mono">MTX // 02</span>
+            <span class="ledger-cell__code mono">LAX-02 // MTX</span>
             <span class="ledger-cell__label">AI Agents</span>
           </button>
           <button type="button" class="ledger-cell" data-jump-bay="software">
-            <span class="ledger-cell__code mono">CORE // 03</span>
+            <span class="ledger-cell__code mono">LAX-03 // CORE</span>
             <span class="ledger-cell__label">Custom Software</span>
           </button>
           <button type="button" class="ledger-cell" data-jump-bay="infra">
-            <span class="ledger-cell__code mono">OPS // 04</span>
+            <span class="ledger-cell__code mono">LAX-04 // VAULT</span>
             <span class="ledger-cell__label">Direct SLA Ops</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- ═══ SCROLL-SCRUBBED SPATIAL EXTRUSION ═══ -->
+    <!-- ═══ SCROLL-SCRUBBED SPATIAL EXTRUSION (STREET CANYON DIVE) ═══ -->
     <section class="extrusion" id="extrusion" aria-labelledby="extrusion-heading">
       <div class="extrusion__sticky">
         <div class="container extrusion__layout">
@@ -187,14 +191,14 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       </div>
     </section>
 
-    <!-- ═══ INTERACTIVE STACK PATCHBAY (SERVICES) ═══ -->
+    <!-- ═══ INTERACTIVE STACK PATCHBAY (SERVICES / RADAR SWEEP) ═══ -->
     <StackPatchbay />
 
-    <!-- ═══ EXECUTION PROTOCOL: SIGNAL CORRIDOR ═══ -->
+    <!-- ═══ EXECUTION PROTOCOL: SUB-SURFACE SIGNAL CORRIDOR ═══ -->
     <section class="corridor" id="process" aria-labelledby="corridor-heading">
       <div class="container">
         <div class="corridor__head reveal">
-          <span class="coord mono">[03 // SIGNAL CORRIDOR]</span>
+          <span class="coord mono">[03 // SUB-SURFACE PROTOCOL]</span>
           <h2 id="corridor-heading" class="section-title">Clear execution. Verified gates.</h2>
           <p class="corridor__sub">
             Every engagement runs along one documented track from baseline audit to ongoing production monitoring.
@@ -393,7 +397,6 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
             <p class="cf-privacy">Replies within one business day. Never shared.</p>
           </div>
 
-          <!-- Pre-mounted live regions for reliable screen reader announcements -->
           <div id="cf-status" class="cf-notice cf-notice--ok" role="status" aria-live="polite" hidden></div>
           <div id="cf-alert" class="cf-notice cf-notice--err" role="alert" aria-live="assertive" hidden></div>
         </form>
@@ -413,8 +416,8 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
         <span>CraftAI Solutions</span>
       </div>
 
-      <button type="button" class="footer__boot mono" id="footer-replay-boot">
-        [REPLAY BOOT SEQUENCE]
+      <button type="button" class="footer__boot mono" id="footer-flight-btn">
+        [LAUNCH 3D FLIGHT]
       </button>
 
       <div class="footer__right mono">
@@ -427,36 +430,229 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
 
 <script>
   import { animate, createTimeline, stagger, utils } from 'animejs';
-  import { initMonolithScene } from '../scripts/monolith-scene';
+  import { initCityFlightScene, type CityTelemetry } from '../scripts/city-flight-scene';
 
   clearTimeout((window as any).__animeFailsafe);
+  clearTimeout((window as any).__bootFailsafe);
+
+  const root = document.documentElement;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const params = new URLSearchParams(window.location.search);
+  const startInFlight = params.get('flight') === '1';
+  const seekParam = params.get('t');
+  const bootHold = params.get('boot') === 'hold';
 
-  // ── INIT LIVE 3D MONOLITH SCENE ──
+  // HUD DOM refs
+  const hudMode = document.getElementById('hud-mode');
+  const hudHdgBox = document.getElementById('hud-hdg-box');
+  const hudHdg = document.getElementById('hud-hdg');
+  const hudClock = document.getElementById('hud-clock');
+  const hudFr = document.getElementById('hud-fr');
+  const hudTargetName = document.getElementById('hud-target-name');
+  const hudTargetCoords = document.getElementById('hud-target-coords');
+  const hudAltLbl = document.getElementById('hud-alt-lbl');
+  const hudAltVal = document.getElementById('hud-alt-val');
+  const hudAltPointer = document.getElementById('hud-alt-pointer');
+  const hudFov = document.getElementById('hud-fov');
+  const hudRoll = document.getElementById('hud-roll');
+  const hudReticle = document.getElementById('hud-reticle');
+  const hudReticleTag = document.getElementById('hud-reticle-tag');
+  const sectorRows = Array.from(document.querySelectorAll<HTMLElement>('[data-sector-row]'));
+  const flightRxText = document.getElementById('flight-rx-text');
+  const flightShotPips = Array.from(document.querySelectorAll<HTMLElement>('#flight-shots span'));
+  const zDepthEl = document.getElementById('z-depth');
+
+  // Format Los Angeles time at most once per second
+  const laFormatter = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles',
+    hour12: false,
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  });
+  let lastClockSec = 0;
+
+  function onTelemetry(t: CityTelemetry) {
+    if (hudMode) hudMode.textContent = t.mode;
+    const hdgStr = String(Math.round(t.headingDeg) % 360).padStart(3, '0');
+    if (hudHdgBox) hudHdgBox.textContent = hdgStr;
+    if (hudHdg) hudHdg.textContent = hdgStr;
+    if (hudFr) hudFr.textContent = `FR ${String(t.frameCount).padStart(6, '0')} LINK 4/4`;
+    if (hudTargetName) hudTargetName.textContent = t.targetLabel;
+    if (hudTargetCoords) hudTargetCoords.textContent = t.targetCoords;
+
+    const absAlt = Math.abs(t.altMeters).toFixed(1).padStart(6, '0');
+    const signedAlt = t.isSubsurface ? `-${absAlt.slice(1)} M` : `${absAlt} M`;
+    if (hudAltLbl) hudAltLbl.textContent = t.isSubsurface ? 'DEPTH' : 'ALT';
+    if (hudAltVal) hudAltVal.textContent = signedAlt;
+    if (zDepthEl) zDepthEl.textContent = t.isSubsurface ? `DEP:${Math.round(t.altMeters)}M` : `ALT:${Math.round(t.altMeters)}M`;
+
+    if (hudAltPointer) {
+      const clampedNorm = t.isSubsurface
+        ? Math.min(1, 0.78 + Math.abs(t.altMeters) / 90)
+        : Math.max(0.05, 0.76 - (t.altMeters / 400) * 0.70);
+      const rulerH = hudAltPointer.parentElement?.clientHeight || 280;
+      const pointerY = Math.round(clampedNorm * Math.max(80, rulerH - 42));
+      hudAltPointer.style.transform = `translateY(${pointerY}px)`;
+      const ticks = hudAltPointer.parentElement?.querySelectorAll<HTMLElement>('.hud-alt__tick');
+      ticks?.forEach((tick) => {
+        const tickMid = tick.offsetTop + tick.offsetHeight / 2;
+        tick.style.opacity = Math.abs(tickMid - (pointerY + 18)) < 28 ? '0' : '1';
+      });
+    }
+
+    if (hudFov) hudFov.textContent = t.fovDeg.toFixed(1);
+    if (hudRoll) {
+      const sign = t.rollDeg >= 0 ? '+' : '';
+      hudRoll.textContent = `${sign}${t.rollDeg.toFixed(1)}`;
+    }
+
+    sectorRows.forEach((row, idx) => {
+      const isAct = t.activeSector === -1 || t.activeSector === idx;
+      row.classList.toggle('is-active', isAct);
+      const st = row.querySelector('[data-sector-state]');
+      if (st) st.textContent = t.sectorStates[idx];
+    });
+
+    if (hudReticle) {
+      const show = (t.flightActive || root.classList.contains('booting')) && t.screenTarget.visible;
+      hudReticle.classList.toggle('is-visible', show);
+      if (show) {
+        hudReticle.style.transform = `translate3d(${Math.round(t.screenTarget.x)}px, ${Math.round(t.screenTarget.y)}px, 0)`;
+      }
+    }
+    if (hudReticleTag) {
+      hudReticleTag.textContent = t.isSubsurface
+        ? `NODE-0${Math.max(1, t.activeSector + 1)} // VAULT LOCK`
+        : t.mode === 'LOCK'
+          ? 'TGT-02 // HQ CROWN'
+          : t.mode === 'TRACE' || t.mode === 'RESYNC'
+            ? 'HUB-01 // LAX CROSSING'
+            : `${t.targetCode}`;
+    }
+
+    if (t.flightActive) {
+      if (flightRxText && t.rxCaption) flightRxText.textContent = t.rxCaption;
+      flightShotPips.forEach((pip, i) => {
+        pip.classList.toggle('is-on', i <= t.shotIndex);
+      });
+    }
+
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (hudClock && nowSec !== lastClockSec) {
+      lastClockSec = nowSec;
+      hudClock.textContent = laFormatter.format(new Date());
+    }
+  }
+
+  // ── INIT 3D WIREFRAME METROPOLIS & SUB-SURFACE ENGINE ──
   const canvas = document.getElementById('gl-canvas') as HTMLCanvasElement | null;
-  const monolith = canvas ? initMonolithScene(canvas) : null;
+  const city = canvas ? initCityFlightScene(canvas, onTelemetry) : null;
 
-  window.addEventListener('craftai:patch', (e: Event) => {
-    const detail = (e as CustomEvent<{ focusIndex: number }>).detail;
-    if (monolith && typeof detail?.focusIndex === 'number') {
-      monolith.setActiveBay(detail.focusIndex);
+  // ── BOOT AERIAL DIVE CALIBRATION (2.4s non-opaque dive over live 3D city) ──
+  const bootFill = document.getElementById('boot-strip-fill');
+  const bootText = document.getElementById('boot-strip-text');
+  const bootSkipBtn = document.getElementById('boot-skip-btn');
+  let bootClosed = false;
+  let bootRaf = 0;
+
+  function dismissBoot() {
+    if (bootClosed) return;
+    bootClosed = true;
+    cancelAnimationFrame(bootRaf);
+    root.classList.remove('booting');
+    city?.finishBootDive();
+    runHeroEntrance();
+  }
+
+  if (startInFlight) {
+    bootClosed = true;
+    root.classList.remove('booting');
+    root.classList.add('flight-mode');
+    const parsedT = seekParam !== null && !Number.isNaN(parseFloat(seekParam)) ? parseFloat(seekParam) : undefined;
+    city?.finishBootDive();
+    city?.setFlightDemo(true, parsedT);
+  } else if (reducedMotion && !bootHold) {
+    dismissBoot();
+  } else {
+    const startMs = performance.now();
+    const stepBoot = (now: number) => {
+      if (bootClosed) return;
+      const elapsed = now - startMs;
+      const pct = bootHold
+        ? (elapsed > 400 ? 74 : (elapsed / 400) * 74)
+        : Math.min(100, (elapsed / 2200) * 100);
+      const rounded = Math.round(pct);
+      if (bootFill) bootFill.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
+      if (bootText) {
+        bootText.textContent = bootHold
+          ? `HOLD ACTIVE // CAI-0360 · LOAD ${String(rounded).padStart(3, '0')}%`
+          : `RESYNC // CAI-0360 · LOAD ${String(rounded).padStart(3, '0')}%`;
+      }
+      if (!bootHold && pct >= 100) {
+        dismissBoot();
+        return;
+      }
+      bootRaf = requestAnimationFrame(stepBoot);
+    };
+    bootRaf = requestAnimationFrame(stepBoot);
+  }
+
+  bootSkipBtn?.addEventListener('click', dismissBoot);
+
+  // ── CINEMA FLIGHT MODE ENTER / EXIT ──
+  let lastFlightTrigger: HTMLElement | null = null;
+  function enterFlight(trigger?: HTMLElement | null) {
+    lastFlightTrigger = trigger || null;
+    closeDrawer(false);
+    dismissBoot();
+    root.classList.add('flight-mode');
+    city?.setFlightDemo(true);
+    setTimeout(() => document.getElementById('flight-exit-btn')?.focus({ preventScroll: true }), 60);
+  }
+
+  function exitFlight() {
+    root.classList.remove('flight-mode');
+    city?.setFlightDemo(false);
+    updateScroll();
+    lastFlightTrigger?.focus({ preventScroll: true });
+    lastFlightTrigger = null;
+  }
+
+  ['hero-flight-btn', 'flight-launch-btn', 'drawer-flight-btn', 'footer-flight-btn'].forEach((id) => {
+    const el = document.getElementById(id);
+    el?.addEventListener('click', () => enterFlight(el));
+  });
+  document.getElementById('flight-exit-btn')?.addEventListener('click', exitFlight);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (root.classList.contains('flight-mode')) exitFlight();
+      else if (root.classList.contains('booting')) dismissBoot();
+      else if (drawer && !drawer.hidden) closeDrawer(true);
     }
   });
 
-  // ── THEME TOGGLE (with instant transition suppression) ──
+  window.addEventListener('craftai:patch', (e: Event) => {
+    const detail = (e as CustomEvent<{ focusIndex: number }>).detail;
+    if (city && typeof detail?.focusIndex === 'number') {
+      city.setActiveBay(detail.focusIndex);
+    }
+  });
+
+  // ── THEME TOGGLE ──
   const themeBtn = document.getElementById('theme-toggle');
   const themeLabel = document.getElementById('theme-label');
   const metaTheme = document.getElementById('meta-theme-color');
 
   function syncThemeLabel() {
-    const isDark = document.documentElement.classList.contains('dark');
+    const isDark = root.classList.contains('dark');
     if (themeLabel) themeLabel.textContent = isDark ? 'LIGHT' : 'DARK';
     if (metaTheme) metaTheme.setAttribute('content', isDark ? '#06080d' : '#f3f5f9');
   }
   syncThemeLabel();
 
   themeBtn?.addEventListener('click', () => {
-    const root = document.documentElement;
     root.classList.add('theme-switching');
     const isDark = root.classList.toggle('dark');
     try {
@@ -465,15 +661,6 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     syncThemeLabel();
     void root.offsetWidth;
     requestAnimationFrame(() => root.classList.remove('theme-switching'));
-  });
-
-  // ── REPLAY BOOT VISUALIZATION TRIGGERS ──
-  ['replay-boot-btn', 'footer-replay-boot', 'drawer-replay-boot'].forEach((id) => {
-    const el = document.getElementById(id);
-    el?.addEventListener('click', () => {
-      closeDrawer();
-      (window as any).__craftaiReplayBoot?.(el);
-    });
   });
 
   // ── MOBILE MENU ──
@@ -494,15 +681,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     drawer.hidden = expanded;
   });
 
-  drawer?.querySelectorAll('a').forEach((a) => {
-    a.addEventListener('click', () => closeDrawer(false));
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && drawer && !drawer.hidden) {
-      closeDrawer(true);
-    }
-  });
+  drawer?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => closeDrawer(false)));
 
   // ── HERO SIGNAL LEDGER QUICK JUMP ──
   document.querySelectorAll<HTMLButtonElement>('[data-jump-bay]').forEach((btn) => {
@@ -546,9 +725,8 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     });
   });
 
-  // ── SCROLL ORCHESTRATION (TOPBAR, Z-DEPTH, EXTRUSION, CORRIDOR, 3D STAGE) ──
+  // ── SCROLL ORCHESTRATION ──
   const progressEl = document.getElementById('scroll-progress');
-  const zDepthEl = document.getElementById('z-depth');
   const spineFill = document.getElementById('corridor-spine-fill');
   const corridorList = document.getElementById('corridor-list');
   const heroContent = document.getElementById('hero-content');
@@ -585,7 +763,6 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     const p = clamp01(y / docMax);
 
     if (progressEl) progressEl.style.width = `${(p * 100).toFixed(2)}%`;
-    if (zDepthEl) zDepthEl.textContent = `Z:${(p * 4.0).toFixed(2)}`;
 
     if (heroContent && !reducedMotion) {
       const fade = Math.max(0, 1 - y / (vh * 0.92));
@@ -593,28 +770,24 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       heroContent.style.transform = `translateY(${(y * 0.14).toFixed(1)}px)`;
     }
 
-    // Extrusion stratum progression
     const extP = seg(y, anchors.extrusion, anchors.extrusion + anchors.extrusionRange);
     if (!reducedMotion) {
-      const activeIdx = extP < 0.34 ? 0 : extP < 0.68 ? 1 : 2;
-      showStratum(activeIdx);
+      showStratum(extP < 0.34 ? 0 : extP < 0.68 ? 1 : 2);
     }
 
-    // Corridor optical spine progression
     if (corridorList && spineFill && !reducedMotion) {
       const rect = corridorList.getBoundingClientRect();
       const fillP = clamp01((vh * 0.65 - rect.top) / Math.max(1, rect.height));
       spineFill.style.transform = `scaleY(${fillP.toFixed(4)})`;
     }
 
-    // Compute smooth 3D stage 0..4
     const stage =
       seg(y, anchors.extrusion - vh * 0.5, anchors.extrusion + anchors.extrusionRange * 0.2) +
       seg(y, anchors.services - vh * 0.75, anchors.services - vh * 0.15) +
       seg(y, anchors.process - vh * 0.75, anchors.process - vh * 0.15) +
       seg(y, anchors.about - vh * 0.75, anchors.contact - vh * 0.25);
 
-    monolith?.setStageTarget(stage);
+    city?.setStageTarget(stage);
   }
 
   window.addEventListener(
@@ -629,7 +802,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   );
   updateScroll();
 
-  // ── HERO CHARACTER ENTRANCE (fires after BootLoader finishes) ──
+  // ── HERO CHARACTER ENTRANCE ──
   const heroTitle = document.getElementById('hero-title');
   const heroEls = Array.from(document.querySelectorAll<HTMLElement>('[data-hero]'));
   let heroAnimated = false;
@@ -676,25 +849,22 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     if (chars.length) {
       tl.add(chars, {
         translateY: ['112%', '0%'],
-        duration: 760,
-        delay: stagger(18),
+        duration: 740,
+        delay: stagger(16),
       }, 40);
     }
     tl.add(heroEls, {
       opacity: [0, 1],
       translateY: [18, 0],
-      duration: 640,
-      delay: stagger(75),
-    }, 140);
+      duration: 620,
+      delay: stagger(70),
+    }, 120);
   }
 
-  if ((window as any).__craftaiBootComplete || reducedMotion) {
+  if (reducedMotion) {
     runHeroEntrance();
   } else {
     heroEls.forEach((el) => (el.style.opacity = '0'));
-    window.addEventListener('craftai:boot-complete', runHeroEntrance, { once: true });
-    // Safety fallback if hero entrance event ever missed
-    setTimeout(runHeroEntrance, 3800);
   }
 
   // ── SCROLL REVEALS ──
@@ -712,7 +882,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
           animate(el, {
             opacity: [0, 1],
             translateY: [20, 0],
-            duration: 680,
+            duration: 660,
             ease: 'outExpo',
           });
         });
@@ -760,8 +930,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
 
   scopePills.forEach((pill) => {
     pill.addEventListener('click', () => {
-      const next = pill.getAttribute('aria-pressed') !== 'true';
-      pill.setAttribute('aria-pressed', String(next));
+      pill.setAttribute('aria-pressed', String(pill.getAttribute('aria-pressed') !== 'true'));
       syncScopeInput();
     });
   });
@@ -774,9 +943,8 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   window.addEventListener('craftai:route-scope', (e: Event) => {
     const scope = (e as CustomEvent<{ scope: string }>).detail?.scope;
     if (!scope) return;
-    if (scope === 'ALL') {
-      scopePills.forEach((p) => p.setAttribute('aria-pressed', 'true'));
-    } else {
+    if (scope === 'ALL') scopePills.forEach((p) => p.setAttribute('aria-pressed', 'true'));
+    else {
       scopePills.forEach((p) => {
         if (p.dataset.scopePill === scope) p.setAttribute('aria-pressed', 'true');
       });
@@ -789,11 +957,9 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   const submitBtn = document.getElementById('cf-submit') as HTMLButtonElement | null;
   const statusEl = document.getElementById('cf-status');
   const alertEl = document.getElementById('cf-alert');
-
   const nameInput = document.getElementById('cf-name') as HTMLInputElement | null;
   const emailInput = document.getElementById('cf-email') as HTMLInputElement | null;
   const msgInput = document.getElementById('cf-msg') as HTMLTextAreaElement | null;
-
   const errName = document.getElementById('err-name');
   const errEmail = document.getElementById('err-email');
   const errMsg = document.getElementById('err-msg');
@@ -822,7 +988,6 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!submitBtn || !statusEl || !alertEl) return;
-
     statusEl.hidden = true;
     statusEl.textContent = '';
     alertEl.hidden = true;
@@ -836,23 +1001,17 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     if (!nameVal) {
       setFieldError(nameInput, errName, 'Enter your name so Mark knows who to reply to.');
       firstInvalid = firstInvalid || nameInput;
-    } else {
-      setFieldError(nameInput, errName, '');
-    }
+    } else setFieldError(nameInput, errName, '');
 
     if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
       setFieldError(emailInput, errEmail, 'Enter an email address like name@company.com.');
       firstInvalid = firstInvalid || emailInput;
-    } else {
-      setFieldError(emailInput, errEmail, '');
-    }
+    } else setFieldError(emailInput, errEmail, '');
 
     if (msgVal.length < 8) {
       setFieldError(msgInput, errMsg, 'Share a short summary of what you want to build or fix.');
       firstInvalid = firstInvalid || msgInput;
-    } else {
-      setFieldError(msgInput, errMsg, '');
-    }
+    } else setFieldError(msgInput, errMsg, '');
 
     if (firstInvalid) {
       firstInvalid.focus();
@@ -868,7 +1027,6 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
         body: new FormData(form),
         headers: { Accept: 'application/json' },
       });
-
       if (res.ok) {
         form.reset();
         syncScopeInput();
@@ -962,13 +1120,13 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   .z-depth {
     font-size: 0.75rem;
     color: var(--ink-tertiary);
-    min-width: 48px;
+    min-width: 68px;
     text-align: end;
     letter-spacing: 0.04em;
   }
 
   .util-btn {
-    min-height: 34px;
+    min-height: 36px;
     padding: 0.25rem 0.65rem;
     border: 1px solid var(--border-control);
     border-radius: var(--radius-xs);
@@ -982,6 +1140,11 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     transition: transform 150ms var(--ease-out-ui), border-color 150ms ease, background-color 150ms ease;
   }
 
+  .util-btn--accent {
+    border-color: var(--signal-accent);
+    color: var(--signal-accent);
+  }
+
   .util-btn:not(:disabled):active {
     transform: scale(0.96);
   }
@@ -991,12 +1154,17 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       border-color: var(--ink-primary);
       background: var(--bg-elevated);
     }
+
+    .util-btn--accent:hover {
+      background: var(--signal-accent);
+      color: var(--ink-inverse);
+    }
   }
 
   .burger {
     display: none;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border: 1px solid var(--border-control);
     border-radius: var(--radius-xs);
     background: var(--bg-surface);
@@ -1014,13 +1182,8 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     transition: transform 180ms var(--ease-out-ui);
   }
 
-  .burger[aria-expanded='true'] span:first-child {
-    transform: translateY(3.25px) rotate(45deg);
-  }
-
-  .burger[aria-expanded='true'] span:last-child {
-    transform: translateY(-3.25px) rotate(-45deg);
-  }
+  .burger[aria-expanded='true'] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+  .burger[aria-expanded='true'] span:last-child { transform: translateY(-3.25px) rotate(-45deg); }
 
   .mobile-drawer {
     display: flex;
@@ -1034,9 +1197,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     overscroll-behavior: contain;
   }
 
-  .mobile-drawer[hidden] {
-    display: none;
-  }
+  .mobile-drawer[hidden] { display: none; }
 
   .mobile-drawer a {
     padding-block: 0.7rem;
@@ -1048,24 +1209,24 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     color: var(--ink-primary);
   }
 
-  .drawer-boot {
+  .drawer-flight {
     margin-block-start: 0.75rem;
     align-self: flex-start;
+    min-height: 44px;
   }
 
   .topbar__progress {
     position: absolute;
     bottom: -1px;
     inset-inline-start: 0;
-    height: 1px;
+    height: 1.5px;
     width: 0%;
-    background: var(--signal-cyan);
+    background: var(--signal-accent);
   }
 
   @media (max-width: 900px) {
     .topbar__nav,
-    .z-depth,
-    #replay-boot-btn {
+    .z-depth {
       display: none;
     }
 
@@ -1076,16 +1237,14 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
 
     .burger {
       display: inline-flex;
-      width: 44px;
-      height: 44px;
     }
 
     .gl-scrim {
       background: linear-gradient(
         180deg,
-        color-mix(in srgb, var(--bg-canvas) 84%, transparent) 0%,
-        color-mix(in srgb, var(--bg-canvas) 76%, transparent) 66%,
-        color-mix(in srgb, var(--bg-canvas) 88%, transparent) 100%
+        color-mix(in srgb, var(--bg-canvas) 90%, transparent) 0%,
+        color-mix(in srgb, var(--bg-canvas) 84%, transparent) 68%,
+        color-mix(in srgb, var(--bg-canvas) 92%, transparent) 100%
       );
     }
   }
@@ -1121,15 +1280,13 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding-block: calc(var(--header-height) + clamp(3rem, 9vh, 6.5rem)) clamp(1.5rem, 3.5vh, 2.5rem);
+    padding-block: calc(var(--header-height) + clamp(3rem, 9vh, 6rem)) clamp(1.5rem, 3.5vh, 2.5rem);
   }
 
-  .hero__wrap {
-    margin-block: auto;
-  }
+  .hero__wrap { margin-block: auto; }
 
   .hero__content {
-    max-width: 650px;
+    max-width: 660px;
     will-change: transform, opacity;
   }
 
@@ -1141,7 +1298,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     font-weight: 500;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--signal-cyan);
+    color: var(--signal-accent);
     margin-block-end: 1.5rem;
   }
 
@@ -1149,7 +1306,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     width: 7px;
     height: 7px;
     border-radius: 1px;
-    background: var(--signal-cyan);
+    background: var(--signal-accent);
     flex-shrink: 0;
   }
 
@@ -1167,7 +1324,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     font-style: normal;
     font-weight: 500;
     letter-spacing: -0.015em;
-    color: var(--signal-cyan);
+    color: var(--signal-accent);
   }
 
   .hero__sub {
@@ -1196,10 +1353,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     text-transform: uppercase;
   }
 
-  /* Hero bottom 4-cell signal ledger */
-  .hero__ledger-wrap {
-    padding-block-start: 2rem;
-  }
+  .hero__ledger-wrap { padding-block-start: 2rem; }
 
   .signal-ledger {
     display: grid;
@@ -1227,18 +1381,13 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     transition: background-color 150ms ease, transform 150ms var(--ease-out-ui);
   }
 
-  .ledger-cell:last-child {
-    border-inline-end: 0;
-  }
-
-  .ledger-cell:active {
-    transform: scale(0.98);
-  }
+  .ledger-cell:last-child { border-inline-end: 0; }
+  .ledger-cell:active { transform: scale(0.98); }
 
   .ledger-cell__code {
     font-size: 0.6875rem;
     letter-spacing: 0.08em;
-    color: var(--signal-cyan);
+    color: var(--signal-accent);
   }
 
   .ledger-cell__label {
@@ -1249,48 +1398,28 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   }
 
   @media (hover: hover) {
-    .ledger-cell:hover {
-      background: var(--bg-elevated);
-    }
+    .ledger-cell:hover { background: var(--bg-elevated); }
   }
 
   @media (max-width: 768px) {
-    .signal-ledger {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .ledger-cell:nth-child(2) {
-      border-inline-end: 0;
-    }
-
-    .ledger-cell:nth-child(1),
-    .ledger-cell:nth-child(2) {
-      border-bottom: 1px solid var(--line-grid);
-    }
+    .signal-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ledger-cell:nth-child(2) { border-inline-end: 0; }
+    .ledger-cell:nth-child(1), .ledger-cell:nth-child(2) { border-bottom: 1px solid var(--line-grid); }
   }
 
   @media (max-width: 600px) {
-    .hero__eyebrow {
-      align-items: flex-start;
-      line-height: 1.4;
+    .hero {
+      padding-block: calc(var(--header-height) + 1.35rem) 1rem;
     }
-
-    .eyebrow-dot {
-      margin-top: 0.35em;
-    }
-
-    .hero__actions {
-      display: grid;
-      grid-template-columns: 1fr;
-    }
-
-    .hero__actions .btn {
-      width: 100%;
-    }
-
-    .hero__coords {
-      gap: 0.45rem 1.25rem;
-    }
+    .hero__eyebrow { align-items: flex-start; line-height: 1.4; margin-block-end: 0.9rem; }
+    .eyebrow-dot { margin-top: 0.35em; }
+    .hero__title { margin-block-end: 0.9rem; font-size: clamp(2.55rem, 11vw, 3.25rem); }
+    .hero__sub { margin-block-end: 1.15rem; font-size: 0.95rem; line-height: 1.5; }
+    .hero__actions { display: grid; grid-template-columns: 1fr; gap: 0.55rem; margin-block-end: 1rem; }
+    .hero__actions .btn { width: 100%; min-height: 44px; padding-block: 0.55rem; }
+    .hero__coords { gap: 0.3rem 1.1rem; }
+    .hero__ledger-wrap { padding-block-start: 0.9rem; }
+    .ledger-cell { padding: 0.65rem 0.85rem; min-height: 54px; }
   }
 
   /* ── SCROLL-SCRUBBED SPATIAL EXTRUSION ── */
@@ -1309,9 +1438,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     align-items: center;
   }
 
-  .extrusion__layout {
-    width: 100%;
-  }
+  .extrusion__layout { width: 100%; }
 
   .extrusion__hud {
     max-width: 560px;
@@ -1344,18 +1471,14 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   }
 
   .stratum-pill.is-active {
-    background: var(--signal-solid);
+    background: var(--signal-accent);
     color: var(--ink-inverse);
-    border-color: var(--signal-solid);
+    border-color: var(--signal-accent);
   }
 
-  .stratum-pill:active {
-    transform: scale(0.96);
-  }
+  .stratum-pill:active { transform: scale(0.96); }
 
-  .extrusion__stages {
-    display: grid;
-  }
+  .extrusion__stages { display: grid; }
 
   .stratum-card {
     grid-area: 1 / 1;
@@ -1377,7 +1500,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   .stratum-card__code {
     font-size: 0.75rem;
     letter-spacing: 0.08em;
-    color: var(--signal-cyan);
+    color: var(--signal-accent);
   }
 
   .stratum-card__word {
@@ -1405,36 +1528,12 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .extrusion {
-      height: auto;
-      padding-block: 4rem;
-    }
-
-    .extrusion__sticky {
-      position: relative;
-      height: auto;
-    }
-
-    .extrusion__hud {
-      max-width: 100%;
-    }
-
-    .extrusion__tabs {
-      display: none;
-    }
-
-    .extrusion__stages {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-    }
-
-    .stratum-card {
-      grid-area: auto;
-      opacity: 1;
-      transform: none;
-      pointer-events: auto;
-    }
+    .extrusion { height: auto; padding-block: 4rem; }
+    .extrusion__sticky { position: relative; height: auto; }
+    .extrusion__hud { max-width: 100%; }
+    .extrusion__tabs { display: none; }
+    .extrusion__stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .stratum-card { grid-area: auto; opacity: 1; transform: none; pointer-events: auto; }
   }
 
   /* ── SIGNAL CORRIDOR (PROCESS) ── */
@@ -1443,6 +1542,26 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     z-index: 2;
     padding-block: clamp(4.5rem, 9vw, 8rem);
     border-top: 1px solid var(--line-grid);
+  }
+
+  .coord {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--signal-accent);
+    margin-block-end: 0.75rem;
+  }
+
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4.2vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink-primary);
+    text-wrap: balance;
   }
 
   .corridor__head {
@@ -1487,7 +1606,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   .corridor__spine-fill {
     width: 100%;
     height: 100%;
-    background: var(--signal-cyan);
+    background: var(--signal-accent);
     transform-origin: top center;
     transform: scaleY(0);
   }
@@ -1508,7 +1627,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-xs);
     background: var(--bg-surface);
-    color: var(--ink-primary);
+    color: var(--signal-accent);
     font-size: 0.8125rem;
     font-weight: 600;
     display: flex;
@@ -1535,13 +1654,8 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     letter-spacing: 0.06em;
   }
 
-  .corridor__gate {
-    color: var(--signal-cyan);
-  }
-
-  .corridor__cadence {
-    color: var(--ink-tertiary);
-  }
+  .corridor__gate { color: var(--signal-accent); }
+  .corridor__cadence { color: var(--ink-tertiary); }
 
   .corridor__title {
     font-family: var(--font-display);
@@ -1584,9 +1698,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     gap: 0.45rem;
   }
 
-  .stat-cell:last-child {
-    border-inline-end: 0;
-  }
+  .stat-cell:last-child { border-inline-end: 0; }
 
   .stat-cell__code {
     font-size: 0.6875rem;
@@ -1602,9 +1714,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     color: var(--ink-primary);
   }
 
-  .stat-cell__suffix {
-    color: var(--signal-cyan);
-  }
+  .stat-cell__suffix { color: var(--signal-accent); }
 
   .stat-cell__label {
     font-size: 0.875rem;
@@ -1613,33 +1723,15 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   }
 
   @media (max-width: 900px) {
-    .ledger-strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .stat-cell:nth-child(2) {
-      border-inline-end: 0;
-    }
-
-    .stat-cell:nth-child(1),
-    .stat-cell:nth-child(2) {
-      border-bottom: 1px solid var(--line-grid);
-    }
+    .ledger-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat-cell:nth-child(2) { border-inline-end: 0; }
+    .stat-cell:nth-child(1), .stat-cell:nth-child(2) { border-bottom: 1px solid var(--line-grid); }
   }
 
   @media (max-width: 480px) {
-    .ledger-strip {
-      grid-template-columns: 1fr;
-    }
-
-    .stat-cell {
-      border-inline-end: 0;
-      border-bottom: 1px solid var(--line-grid);
-    }
-
-    .stat-cell:last-child {
-      border-bottom: 0;
-    }
+    .ledger-strip { grid-template-columns: 1fr; }
+    .stat-cell { border-inline-end: 0; border-bottom: 1px solid var(--line-grid); }
+    .stat-cell:last-child { border-bottom: 0; }
   }
 
   .principal__grid {
@@ -1674,7 +1766,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     background: var(--bg-elevated);
     font-size: 0.75rem;
     letter-spacing: 0.08em;
-    color: var(--signal-cyan);
+    color: var(--signal-accent);
   }
 
   .operator-plate__body {
@@ -1684,11 +1776,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     gap: 1.35rem;
   }
 
-  .operator-plate__id {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
+  .operator-plate__id { display: flex; align-items: center; gap: 1rem; }
 
   .operator-plate__monogram {
     width: 52px;
@@ -1704,44 +1792,12 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     flex-shrink: 0;
   }
 
-  .operator-plate__name {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 600;
-    line-height: 1.15;
-    color: var(--ink-primary);
-  }
+  .operator-plate__name { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.15; color: var(--ink-primary); }
+  .operator-plate__role { font-size: 0.75rem; color: var(--ink-tertiary); letter-spacing: 0.05em; margin-block-start: 0.2rem; }
 
-  .operator-plate__role {
-    font-size: 0.75rem;
-    color: var(--ink-tertiary);
-    letter-spacing: 0.05em;
-    margin-block-start: 0.2rem;
-  }
-
-  .operator-plate__list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-  }
-
-  .operator-plate__list li {
-    display: flex;
-    align-items: baseline;
-    gap: 0.65rem;
-    font-size: 0.9375rem;
-    color: var(--ink-secondary);
-    line-height: 1.45;
-  }
-
-  .operator-plate__sq {
-    width: 7px;
-    height: 7px;
-    background: var(--signal-cyan);
-    flex-shrink: 0;
-    transform: translateY(-1px);
-  }
+  .operator-plate__list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .operator-plate__list li { display: flex; align-items: baseline; gap: 0.65rem; font-size: 0.9375rem; color: var(--ink-secondary); line-height: 1.45; }
+  .operator-plate__sq { width: 7px; height: 7px; background: var(--signal-accent); flex-shrink: 0; transform: translateY(-1px); }
 
   .operator-plate__mail {
     display: inline-flex;
@@ -1755,17 +1811,10 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   }
 
   @media (hover: hover) {
-    .operator-plate__mail:hover {
-      border-color: var(--ink-primary);
-      background: var(--bg-elevated);
-    }
+    .operator-plate__mail:hover { border-color: var(--ink-primary); background: var(--bg-elevated); }
   }
 
-  @media (max-width: 900px) {
-    .principal__grid {
-      grid-template-columns: 1fr;
-    }
-  }
+  @media (max-width: 900px) { .principal__grid { grid-template-columns: 1fr; } }
 
   /* ── CONTACT UPLINK ── */
   .uplink {
@@ -1782,13 +1831,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     align-items: start;
   }
 
-  .uplink__sub {
-    margin-block-start: 1rem;
-    font-size: 1rem;
-    line-height: 1.65;
-    color: var(--ink-secondary);
-    max-width: 44ch;
-  }
+  .uplink__sub { margin-block-start: 1rem; font-size: 1rem; line-height: 1.65; color: var(--ink-secondary); max-width: 44ch; }
 
   .uplink__direct {
     margin-block-start: 2rem;
@@ -1802,12 +1845,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     color: var(--ink-tertiary);
   }
 
-  .uplink__direct a {
-    font-size: 0.9375rem;
-    color: var(--ink-primary);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-  }
+  .uplink__direct a { font-size: 0.9375rem; color: var(--ink-primary); text-decoration: underline; text-underline-offset: 4px; }
 
   .uplink-form {
     padding: clamp(1.25rem, 3vw, 2rem);
@@ -1821,50 +1859,13 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     gap: 1.25rem;
   }
 
-  .cf-honeypot {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-  }
+  .cf-honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .scope-fieldset { border: 0; display: flex; flex-direction: column; gap: 0.65rem; }
+  .scope-fieldset__head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+  .scope-clear { background: none; border: 0; padding: 0.2rem 0.35rem; font-size: 0.75rem; color: var(--ink-tertiary); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-  .scope-fieldset {
-    border: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-  }
-
-  .scope-fieldset__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .scope-clear {
-    background: none;
-    border: 0;
-    padding: 0.2rem 0.35rem;
-    font-size: 0.75rem;
-    color: var(--ink-tertiary);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    cursor: pointer;
-  }
-
-  .scope-pills {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-
-  @media (max-width: 480px) {
-    .scope-pills {
-      grid-template-columns: 1fr;
-    }
-  }
+  .scope-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+  @media (max-width: 480px) { .scope-pills { grid-template-columns: 1fr; } }
 
   .scope-pill {
     min-height: 44px;
@@ -1882,51 +1883,15 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     transition: transform 150ms var(--ease-out-ui), background-color 150ms ease, border-color 150ms ease, color 150ms ease;
   }
 
-  .scope-pill__sq {
-    width: 8px;
-    height: 8px;
-    border: 1px solid currentColor;
-  }
+  .scope-pill__sq { width: 8px; height: 8px; border: 1px solid currentColor; }
+  .scope-pill[aria-pressed='true'] { background: var(--signal-solid); color: var(--ink-inverse); border-color: var(--signal-solid); }
+  .scope-pill[aria-pressed='true'] .scope-pill__sq { background: var(--signal-accent); border-color: var(--signal-accent); }
+  .scope-pill:active { transform: scale(0.96); }
 
-  .scope-pill[aria-pressed='true'] {
-    background: var(--signal-solid);
-    color: var(--ink-inverse);
-    border-color: var(--signal-solid);
-  }
-
-  .scope-pill[aria-pressed='true'] .scope-pill__sq {
-    background: currentColor;
-  }
-
-  .scope-pill:active {
-    transform: scale(0.96);
-  }
-
-  .cf-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
-
-  @media (max-width: 600px) {
-    .cf-row {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .cf-field {
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-  }
-
-  .cf-label {
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-secondary);
-  }
+  .cf-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  @media (max-width: 600px) { .cf-row { grid-template-columns: 1fr; } }
+  .cf-field { display: flex; flex-direction: column; gap: 0.45rem; }
+  .cf-label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-secondary); }
 
   .cf-input {
     width: 100%;
@@ -1941,182 +1906,39 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     transition: border-color 150ms ease, box-shadow 150ms ease;
   }
 
-  .cf-input::placeholder {
-    color: var(--ink-tertiary);
-    opacity: 0.56;
-  }
+  .cf-input::placeholder { color: var(--ink-tertiary); opacity: 0.56; }
+  .cf-input[aria-invalid='true'] { border-color: var(--signal-err); }
+  .cf-input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; border-color: var(--focus-ring); }
+  .cf-textarea { resize: vertical; min-height: 116px; }
+  .field-error { font-size: 0.75rem; color: var(--signal-err); line-height: 1.4; }
+  .field-error[hidden] { display: none; }
 
-  .cf-input[aria-invalid='true'] {
-    border-color: var(--signal-err);
-  }
+  .cf-footer { display: flex; align-items: center; flex-wrap: wrap; gap: 0.85rem 1.25rem; }
+  .cf-submit { position: relative; min-width: 196px; }
+  .cf-submit.loading .cf-submit-text { opacity: 0; }
+  .cf-submit.loading .cf-submit-spinner { opacity: 1; }
+  .cf-submit-spinner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; }
+  .cf-submit-spinner::after { content: ''; width: 16px; height: 16px; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin 650ms linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-  .cf-input:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 1px;
-    border-color: var(--focus-ring);
-  }
-
-  .cf-textarea {
-    resize: vertical;
-    min-height: 116px;
-  }
-
-  .field-error {
-    font-size: 0.75rem;
-    color: var(--signal-err);
-    line-height: 1.4;
-  }
-
-  .field-error[hidden] {
-    display: none;
-  }
-
-  .cf-footer {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.85rem 1.25rem;
-  }
-
-  .cf-submit {
-    position: relative;
-    min-width: 196px;
-  }
-
-  .cf-submit.loading .cf-submit-text {
-    opacity: 0;
-  }
-
-  .cf-submit.loading .cf-submit-spinner {
-    opacity: 1;
-  }
-
-  .cf-submit-spinner {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .cf-submit-spinner::after {
-    content: '';
-    width: 16px;
-    height: 16px;
-    border: 2px solid currentColor;
-    border-top-color: transparent;
-    border-radius: 50%;
-    animation: spin 650ms linear infinite;
-  }
-
-  @keyframes spin {
-    to { transform: rotate(360deg); }
-  }
-
-  .cf-privacy {
-    font-size: 0.875rem;
-    color: var(--ink-tertiary);
-  }
-
-  .cf-notice {
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-sm);
-    font-size: 0.9375rem;
-    line-height: 1.5;
-  }
-
-  .cf-notice[hidden] {
-    display: none;
-  }
-
-  .cf-notice--ok {
-    background: var(--signal-ok-bg);
-    border: 1px solid var(--signal-ok-border);
-    color: var(--signal-ok);
-  }
-
-  .cf-notice--err {
-    background: var(--signal-err-bg);
-    border: 1px solid var(--signal-err-border);
-    color: var(--signal-err);
-  }
-
-  @media (max-width: 960px) {
-    .uplink__grid {
-      grid-template-columns: 1fr;
-    }
-  }
+  .cf-privacy { font-size: 0.875rem; color: var(--ink-tertiary); }
+  .cf-notice { padding: 0.85rem 1rem; border-radius: var(--radius-sm); font-size: 0.9375rem; line-height: 1.5; }
+  .cf-notice[hidden] { display: none; }
+  .cf-notice--ok { background: var(--signal-ok-bg); border: 1px solid var(--signal-ok-border); color: var(--signal-ok); }
+  .cf-notice--err { background: var(--signal-err-bg); border: 1px solid var(--signal-err-border); color: var(--signal-err); }
+  @media (max-width: 960px) { .uplink__grid { grid-template-columns: 1fr; } }
 
   /* ── FOOTER ── */
-  .footer {
-    position: relative;
-    z-index: 2;
-    padding-block: 2rem;
-    border-top: 1px solid var(--line-grid);
-    background: var(--bg-canvas);
-  }
-
-  .footer__inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem 2rem;
-  }
-
-  .footer__brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-family: var(--font-display);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    color: var(--ink-secondary);
-  }
-
-  .footer__boot {
-    background: none;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-xs);
-    padding: 0.4rem 0.75rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.06em;
-    color: var(--signal-cyan);
-    cursor: pointer;
-    min-height: 36px;
-    transition: border-color 150ms ease, background-color 150ms ease;
-  }
-
-  @media (hover: hover) {
-    .footer__boot:hover {
-      border-color: var(--ink-primary);
-      background: var(--bg-elevated);
-    }
-  }
-
-  .footer__right {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-    color: var(--ink-tertiary);
-  }
-
-  .footer__right a {
-    color: var(--ink-secondary);
-  }
+  .footer { position: relative; z-index: 2; padding-block: 2rem; border-top: 1px solid var(--line-grid); background: var(--bg-canvas); }
+  .footer__inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; }
+  .footer__brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-size: 0.9375rem; font-weight: 600; color: var(--ink-secondary); }
+  .footer__boot { background: none; border: 1px solid var(--signal-accent); border-radius: var(--radius-xs); padding: 0.4rem 0.75rem; font-size: 0.75rem; letter-spacing: 0.06em; color: var(--signal-accent); cursor: pointer; min-height: 40px; transition: border-color 150ms ease, background-color 150ms ease; }
+  @media (hover: hover) { .footer__boot:hover { background: var(--signal-accent); color: var(--ink-inverse); } }
+  .footer__right { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.75rem; letter-spacing: 0.05em; color: var(--ink-tertiary); }
+  .footer__right a { color: var(--ink-secondary); }
 
   @media (prefers-reduced-motion: reduce) {
-    .corridor__spine-fill {
-      transform: scaleY(1);
-    }
-
-    .stratum-card {
-      transition: none;
-    }
+    .corridor__spine-fill { transform: scaleY(1); }
+    .stratum-card { transition: none; }
   }
 </style>
