@@ -1,8 +1,8 @@
-# CraftAI Solutions — Project Config
+# CraftAI Solutions
 
 ## Stack
 - **Framework:** Astro 6 (static site generation)
-- **3D & Motion:** Three.js (`^0.183.2`) procedural hidden-line wireframe metropolis, expressway spline packets, radar shockwave, sub-surface vault + Anime.js (`^4.5.0`)
+- **3D & Motion:** Three.js (`^0.183.2`) 60,000-point volumetric GPU morph (`Building -> 42U Data Center Rack -> 10G SFP+ Port -> Laser-Pierced Particle Orb & Plume`) + Anime.js (`^4.5.0`)
 - **Deployment:** Docker (`nginx:alpine`) on VPS
 - **Domain:** craftai.solutions
 
@@ -16,17 +16,17 @@ npm run preview      # Preview production build
 ## Key Source Files
 - `src/layouts/BaseLayout.astro`: Design tokens (Obsidian Dark default + Optical Lab Light, tactical orange `#fb923c`/`#c2410c` accent), Geist + Geist Mono fonts, `html.flight-mode` and accessibility guards
 - `src/data/site.ts`: Typed copy, patchbay disciplines, strata, protocol phases, stats
-- `src/scripts/city-flight-scene.ts`: Procedural 440-building hidden-line wireframe city, 800 spline light packets, radar shockwave, sub-surface infrastructure vault, scroll flight & 20s 5-shot cinema director timeline
-- `src/components/TacticalHud.astro`: Perimeter tactical HUD (`CAI-0360`, compass, `ALT/DEPTH` ruler, `SECTORS`, `FOV/ROLL/HDG`, 3D projected target reticle, aerial dive boot bar, `RX` cinema subtitle bar)
+- `src/scripts/point-cloud-scene.ts`: 60,000-point (32,000 mobile) Gaussian splat GPU morph (`01 Building -> 02 42U Rack -> 03 10G SFP+ Port -> 04 Notch Laser-Pierced Particle Orb & Plume`), wall-clock 5.2s auto-landing sequence (`?flight=1`, `?loop=1`), 4.2s boot sequence, and scroll-scrubbed ring morph
+- `src/components/TacticalHud.astro`: Minimal Notch instrument HUD (`CAI-0360`, hairline corner brackets, `L`-baseline with 4 hollow `1px` square stage nodes, 4-segment `RX` bar)
 - `src/components/StackPatchbay.astro`: Direct-manipulation 4-bay patch matrix with SVG catenary fiber bus and brief router
-- `src/pages/index.astro`: Full marketing page composition, flight triggers (`?flight=1`, `?flight=1&t=`), and contact uplink form
+- `src/pages/index.astro`: Full marketing page composition, 3D scan triggers (`?flight=1`, `?flight=1&t=`, `?loop=1`), and contact uplink form
 - `docs/DESIGN-TASK.md`: Reference contract, preservation matrix, and visual critique record
 
 ## Design Context
 
 ### Aesthetic Direction
-- **Primary motion reference:** `mirudake.ai` (`https://www.instagram.com/reel/Dg2eA0HhuvD/`) — procedural Three.js wireframe city flythrough, street-canyon dive, radial radar sweep, sub-surface column vault, tactical HUD
-- **Typography & palette reference:** Michael Rigley (`https://www.instagram.com/reel/DdUSHEUu_Iv/`) — obsidian ground `#06080d`, silver ink `#eef2f8`, tactical orange `#fb923c`, optical cyan `#38bdf8`, `Geist` + `Geist Mono` (`tabular-nums`)
+- **References:** Volumetric breakdown density from `sur.render` (`https://www.instagram.com/reel/DehgxUQg9Xe/`) and minimal laser-pierced orb + billowing plume + `1px` tracking square HUD from `pasha.plaha_av` `@notchvfx` (`https://www.instagram.com/reel/Dd6M4e_sfJv/`)
+- **Palette & type:** Obsidian `#06080d`, ivory `#f1f4f9`, silver `#b8c2cf`, ash `#687385`, charcoal `#252b38`, molten ember `#fb923c` / `#ea580c`, `Geist` + `Geist Mono` (`tabular-nums`)
 - **Rules:** Zero pure `#000`/`#fff` in source CSS; zero em dashes or `--` in rendered copy; reduced motion, reduced transparency, and increased contrast supported across both themes.
 
 <!-- ERTH-WIKI:START -->

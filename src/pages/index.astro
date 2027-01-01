@@ -40,14 +40,27 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       </nav>
 
       <div class="topbar__utils">
-        <span class="z-depth mono" id="z-depth" aria-hidden="true">ALT:245</span>
+        <div class="stage-rail mono" role="group" aria-label="3D point cloud stage">
+          <button type="button" class="stage-rail__btn" data-stage-jump="0" aria-label="Jump to Building scan">
+            <span class="stage-rail__sq" aria-hidden="true"></span><span>BLDG</span>
+          </button>
+          <button type="button" class="stage-rail__btn" data-stage-jump="1" aria-label="Jump to 42U Data Center Rack">
+            <span class="stage-rail__sq" aria-hidden="true"></span><span>RACK</span>
+          </button>
+          <button type="button" class="stage-rail__btn" data-stage-jump="2" aria-label="Jump to 10G SFP+ Port">
+            <span class="stage-rail__sq" aria-hidden="true"></span><span>PORT</span>
+          </button>
+          <button type="button" class="stage-rail__btn is-active" data-stage-jump="3" aria-label="Jump to Particle Orb">
+            <span class="stage-rail__sq" aria-hidden="true"></span><span>ORB</span>
+          </button>
+        </div>
         <button
           type="button"
           class="util-btn util-btn--accent mono"
           id="flight-launch-btn"
-          aria-label="Launch full-screen 3D city flight animation"
+          aria-label="Replay 5.2 second 3D point cloud morph"
         >
-          FLIGHT
+          3D SCAN
         </button>
         <button
           type="button"
@@ -78,7 +91,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       <a href="#about">Principal</a>
       <a href="#contact">Uplink</a>
       <button type="button" class="util-btn util-btn--accent mono drawer-flight" id="drawer-flight-btn">
-        Watch 3D Flight
+        Watch 3D Scan
       </button>
     </div>
 
@@ -110,7 +123,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
           <div class="hero__actions" data-hero>
             <button type="button" class="btn btn--accent" id="hero-flight-btn">
               <span aria-hidden="true">&#9654;</span>
-              <span>Watch 3D Flight</span>
+              <span>Watch 3D Scan</span>
             </button>
             <a href="#contact" class="btn btn--solid">Scope your stack</a>
             <a href="#services" class="btn btn--ghost">Inspect the patchbay</a>
@@ -417,7 +430,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       </div>
 
       <button type="button" class="footer__boot mono" id="footer-flight-btn">
-        [LAUNCH 3D FLIGHT]
+        [REPLAY 3D SCAN]
       </button>
 
       <div class="footer__right mono">
@@ -430,7 +443,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
 
 <script>
   import { animate, createTimeline, stagger, utils } from 'animejs';
-  import { initCityFlightScene, type CityTelemetry } from '../scripts/city-flight-scene';
+  import { initPointCloudScene, type PointTelemetry } from '../scripts/point-cloud-scene';
 
   clearTimeout((window as any).__animeFailsafe);
   clearTimeout((window as any).__bootFailsafe);
@@ -439,6 +452,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const params = new URLSearchParams(window.location.search);
   const startInFlight = params.get('flight') === '1';
+  const loopFlight = params.get('loop') === '1';
   const seekParam = params.get('t');
   const bootHold = params.get('boot') === 'hold';
 
@@ -458,6 +472,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   const hudReticle = document.getElementById('hud-reticle');
   const hudReticleTag = document.getElementById('hud-reticle-tag');
   const sectorRows = Array.from(document.querySelectorAll<HTMLElement>('[data-sector-row]'));
+  const stageRailBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-stage-jump]'));
   const flightRxText = document.getElementById('flight-rx-text');
   const flightShotPips = Array.from(document.querySelectorAll<HTMLElement>('#flight-shots span'));
   const zDepthEl = document.getElementById('z-depth');
@@ -472,64 +487,17 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   });
   let lastClockSec = 0;
 
-  function onTelemetry(t: CityTelemetry) {
+  function onTelemetry(t: PointTelemetry) {
     if (hudMode) hudMode.textContent = t.mode;
-    const hdgStr = String(Math.round(t.headingDeg) % 360).padStart(3, '0');
-    if (hudHdgBox) hudHdgBox.textContent = hdgStr;
-    if (hudHdg) hudHdg.textContent = hdgStr;
-    if (hudFr) hudFr.textContent = `FR ${String(t.frameCount).padStart(6, '0')} LINK 4/4`;
-    if (hudTargetName) hudTargetName.textContent = t.targetLabel;
-    if (hudTargetCoords) hudTargetCoords.textContent = t.targetCoords;
-
-    const absAlt = Math.abs(t.altMeters).toFixed(1).padStart(6, '0');
-    const signedAlt = t.isSubsurface ? `-${absAlt.slice(1)} M` : `${absAlt} M`;
-    if (hudAltLbl) hudAltLbl.textContent = t.isSubsurface ? 'DEPTH' : 'ALT';
-    if (hudAltVal) hudAltVal.textContent = signedAlt;
-    if (zDepthEl) zDepthEl.textContent = t.isSubsurface ? `DEP:${Math.round(t.altMeters)}M` : `ALT:${Math.round(t.altMeters)}M`;
-
-    if (hudAltPointer) {
-      const clampedNorm = t.isSubsurface
-        ? Math.min(1, 0.78 + Math.abs(t.altMeters) / 90)
-        : Math.max(0.05, 0.76 - (t.altMeters / 400) * 0.70);
-      const rulerH = hudAltPointer.parentElement?.clientHeight || 280;
-      const pointerY = Math.round(clampedNorm * Math.max(80, rulerH - 42));
-      hudAltPointer.style.transform = `translateY(${pointerY}px)`;
-      const ticks = hudAltPointer.parentElement?.querySelectorAll<HTMLElement>('.hud-alt__tick');
-      ticks?.forEach((tick) => {
-        const tickMid = tick.offsetTop + tick.offsetHeight / 2;
-        tick.style.opacity = Math.abs(tickMid - (pointerY + 18)) < 28 ? '0' : '1';
-      });
-    }
-
-    if (hudFov) hudFov.textContent = t.fovDeg.toFixed(1);
-    if (hudRoll) {
-      const sign = t.rollDeg >= 0 ? '+' : '';
-      hudRoll.textContent = `${sign}${t.rollDeg.toFixed(1)}`;
-    }
+    if (hudFr) hudFr.textContent = `STAGE ${t.activeStage + 1}/4`;
+    if (zDepthEl) zDepthEl.textContent = t.scaleText;
 
     sectorRows.forEach((row, idx) => {
-      const isAct = t.activeSector === -1 || t.activeSector === idx;
-      row.classList.toggle('is-active', isAct);
-      const st = row.querySelector('[data-sector-state]');
-      if (st) st.textContent = t.sectorStates[idx];
+      row.classList.toggle('is-active', t.activeStage === idx);
     });
-
-    if (hudReticle) {
-      const show = (t.flightActive || root.classList.contains('booting')) && t.screenTarget.visible;
-      hudReticle.classList.toggle('is-visible', show);
-      if (show) {
-        hudReticle.style.transform = `translate3d(${Math.round(t.screenTarget.x)}px, ${Math.round(t.screenTarget.y)}px, 0)`;
-      }
-    }
-    if (hudReticleTag) {
-      hudReticleTag.textContent = t.isSubsurface
-        ? `NODE-0${Math.max(1, t.activeSector + 1)} // VAULT LOCK`
-        : t.mode === 'LOCK'
-          ? 'TGT-02 // HQ CROWN'
-          : t.mode === 'TRACE' || t.mode === 'RESYNC'
-            ? 'HUB-01 // LAX CROSSING'
-            : `${t.targetCode}`;
-    }
+    stageRailBtns.forEach((btn, idx) => {
+      btn.classList.toggle('is-active', t.activeStage === idx);
+    });
 
     if (t.flightActive) {
       if (flightRxText && t.rxCaption) flightRxText.textContent = t.rxCaption;
@@ -537,19 +505,18 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
         pip.classList.toggle('is-on', i <= t.shotIndex);
       });
     }
-
-    const nowSec = Math.floor(Date.now() / 1000);
-    if (hudClock && nowSec !== lastClockSec) {
-      lastClockSec = nowSec;
-      hudClock.textContent = laFormatter.format(new Date());
-    }
   }
 
-  // ── INIT 3D WIREFRAME METROPOLIS & SUB-SURFACE ENGINE ──
+  // ── INIT 3D POINT-CLOUD MORPH ENGINE (BUILDING -> RACK -> PORT) ──
   const canvas = document.getElementById('gl-canvas') as HTMLCanvasElement | null;
-  const city = canvas ? initCityFlightScene(canvas, onTelemetry) : null;
+  const city = canvas
+    ? initPointCloudScene(canvas, onTelemetry, {
+        loopFlight,
+        onFlightComplete: () => exitFlight(),
+      })
+    : null;
 
-  // ── BOOT AERIAL DIVE CALIBRATION (2.4s non-opaque dive over live 3D city) ──
+  // ── BOOT POINT-CLOUD ASSEMBLY (1.1s fast convergence over live 3D scene) ──
   const bootFill = document.getElementById('boot-strip-fill');
   const bootText = document.getElementById('boot-strip-text');
   const bootSkipBtn = document.getElementById('boot-skip-btn');
@@ -576,18 +543,21 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     dismissBoot();
   } else {
     const startMs = performance.now();
+    const stageLabels = ['01 BUILDING', '02 DATA RACK', '03 SFP+ PORT', '04 PARTICLE ORB'];
     const stepBoot = (now: number) => {
       if (bootClosed) return;
       const elapsed = now - startMs;
       const pct = bootHold
-        ? (elapsed > 400 ? 74 : (elapsed / 400) * 74)
-        : Math.min(100, (elapsed / 2200) * 100);
+        ? (elapsed > 300 ? 74 : (elapsed / 300) * 74)
+        : Math.min(100, (elapsed / 4200) * 100);
       const rounded = Math.round(pct);
+      city?.setBootProgress(pct / 100);
+      const lbl = stageLabels[Math.min(3, Math.floor((pct / 100) * 3.99))];
       if (bootFill) bootFill.style.transform = `scaleX(${(pct / 100).toFixed(4)})`;
       if (bootText) {
         bootText.textContent = bootHold
           ? `HOLD ACTIVE // CAI-0360 · LOAD ${String(rounded).padStart(3, '0')}%`
-          : `RESYNC // CAI-0360 · LOAD ${String(rounded).padStart(3, '0')}%`;
+          : `${lbl} // CAI-0360 · ${String(rounded).padStart(3, '0')}%`;
       }
       if (!bootHold && pct >= 100) {
         dismissBoot();
@@ -600,7 +570,7 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
 
   bootSkipBtn?.addEventListener('click', dismissBoot);
 
-  // ── CINEMA FLIGHT MODE ENTER / EXIT ──
+  // ── 5.6s 3-STAGE SEQUENCE ENTER / AUTO-LAND / EXIT ──
   let lastFlightTrigger: HTMLElement | null = null;
   function enterFlight(trigger?: HTMLElement | null) {
     lastFlightTrigger = trigger || null;
@@ -612,9 +582,16 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   }
 
   function exitFlight() {
+    if (!root.classList.contains('flight-mode')) return;
     root.classList.remove('flight-mode');
     city?.setFlightDemo(false);
+    runHeroEntrance();
     updateScroll();
+    if (params.get('flight') === '1' && !seekParam && !loopFlight) {
+      const nextUrl = new URL(window.location.href);
+      nextUrl.searchParams.delete('flight');
+      window.history.replaceState({}, '', nextUrl.toString());
+    }
     lastFlightTrigger?.focus({ preventScroll: true });
     lastFlightTrigger = null;
   }
@@ -624,6 +601,17 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     el?.addEventListener('click', () => enterFlight(el));
   });
   document.getElementById('flight-exit-btn')?.addEventListener('click', exitFlight);
+
+  stageRailBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.stageJump || '3', 10);
+      const targetId = idx === 0 ? 'extrusion' : idx === 1 ? 'services' : idx === 2 ? 'process' : 'top';
+      document.getElementById(targetId)?.scrollIntoView({
+        behavior: reducedMotion ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    });
+  });
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -781,11 +769,13 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
       spineFill.style.transform = `scaleY(${fillP.toFixed(4)})`;
     }
 
+    // Hero=3.0 (Particle Orb) -> Strata=4.0 (Building) -> Patchbay=5.0 (42U Rack) -> Process=6.0 (SFP+ Port) -> Principal/Contact=7.0 (Orb)
     const stage =
-      seg(y, anchors.extrusion - vh * 0.5, anchors.extrusion + anchors.extrusionRange * 0.2) +
-      seg(y, anchors.services - vh * 0.75, anchors.services - vh * 0.15) +
-      seg(y, anchors.process - vh * 0.75, anchors.process - vh * 0.15) +
-      seg(y, anchors.about - vh * 0.75, anchors.contact - vh * 0.25);
+      3.0 +
+      seg(y, anchors.extrusion - vh * 0.55, anchors.extrusion + anchors.extrusionRange * 0.25) +
+      seg(y, anchors.services - vh * 0.7, anchors.services - vh * 0.1) +
+      seg(y, anchors.process - vh * 0.7, anchors.process - vh * 0.1) +
+      seg(y, anchors.about - vh * 0.7, anchors.contact - vh * 0.25);
 
     city?.setStageTarget(stage);
   }
@@ -1117,6 +1107,56 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
     flex-shrink: 0;
   }
 
+  .stage-rail {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--line-grid);
+    border-radius: var(--radius-xs);
+    background: color-mix(in srgb, var(--bg-panel) 78%, transparent);
+  }
+
+  .stage-rail__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border: 0;
+    background: transparent;
+    color: var(--ink-tertiary);
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    padding: 0.15rem 0;
+    transition: color 150ms ease;
+  }
+
+  .stage-rail__sq {
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--line-strong);
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .stage-rail__btn.is-active {
+    color: var(--signal-accent);
+    font-weight: 600;
+  }
+
+  .stage-rail__btn.is-active .stage-rail__sq {
+    border-color: var(--signal-accent);
+    background: rgba(251, 146, 60, 0.22);
+  }
+
+  @media (hover: hover) {
+    .stage-rail__btn:hover { color: var(--ink-primary); }
+  }
+
+  @media (max-width: 1119px) {
+    .stage-rail { display: none; }
+  }
+
   .z-depth {
     font-size: 0.75rem;
     color: var(--ink-tertiary);
@@ -1426,8 +1466,12 @@ const scopeOptions = patchBays.map((b) => ({ id: b.id, label: b.scopeLabel }));
   .extrusion {
     position: relative;
     z-index: 2;
-    height: 240vh;
+    height: 165vh;
     border-top: 1px solid var(--line-grid);
+  }
+
+  @media (max-width: 768px) {
+    .extrusion { height: 150vh; }
   }
 
   .extrusion__sticky {

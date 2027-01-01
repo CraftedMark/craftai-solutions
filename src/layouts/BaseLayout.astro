@@ -471,6 +471,21 @@ const jsonLd = {
     }
   }
 
+  /* Optical drafting plate L-corner registration ticks (Rigley + Notch cue) */
+  .patch-frame,
+  .extrusion__hud,
+  .operator-plate,
+  .uplink-form {
+    background-image:
+      linear-gradient(var(--signal-accent), var(--signal-accent)),
+      linear-gradient(var(--signal-accent), var(--signal-accent)),
+      linear-gradient(var(--signal-accent), var(--signal-accent)),
+      linear-gradient(var(--signal-accent), var(--signal-accent));
+    background-size: 10px 1px, 1px 10px, 10px 1px, 1px 10px;
+    background-position: top left, top left, bottom right, bottom right;
+    background-repeat: no-repeat;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
